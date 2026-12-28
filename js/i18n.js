@@ -16,7 +16,7 @@
   // Explicit component scope preserves project titles and UI/statistic labels.
   // These selectors also cover asynchronously fetched and rendered project copy.
   const copySelector = [
-    '.page-desc', '.job-item-desc', '.project-dialog-description',
+    '.work-summary', '.work-outcome', '.process-notes p', '.page-desc', '.job-item-desc', '.project-dialog-description',
     '.project-dialog-subtitle', '.proj-item-desc', '.channel-note p', '.channel-note small',
     '.extra-card p', '.about-card-education p', '.about-contact-intro p',
     '.cs-note', '.cs-caption', '.cs-flow p', '.cs-round p',
@@ -64,8 +64,8 @@
     while (walker.nextNode()) translateText(walker.currentNode);
   }
 
-  function updateLinks() {
-    document.querySelectorAll('a[href]').forEach(link => {
+  function updateLinks(root=document) {
+    root.querySelectorAll('a[href]').forEach(link => {
       const url = new URL(link.getAttribute('href'), location.href);
       if (url.origin !== location.origin || !/\/(index|project|about|career)\.html$/.test(url.pathname)) return;
       if (link.getAttribute('href').startsWith('#')) return;
@@ -94,7 +94,7 @@
     window.dispatchEvent(new CustomEvent('portfolio:languagechange', {detail: {language}}));
   }
 
-  window.portfolioI18n = {get language() {return language;}, translate: source => translated(source), apply, setLanguage};
+  window.portfolioI18n = {get language() {return language;}, translate: source => translated(source), apply, setLanguage, updateLinks};
   document.querySelectorAll('[data-language]').forEach(button => {
     button.addEventListener('click', () => setLanguage(button.dataset.language));
   });
