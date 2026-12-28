@@ -2228,7 +2228,7 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
   background:#000;
   overflow:hidden;
 }
-.emblem-process-card{background:#373739}
+.emblem-process-card{background:#333335}
 .emblem-material-card video,.emblem-process-card video{
   display:block;
   width:100%;
@@ -2236,6 +2236,12 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
   object-fit:cover;
   border-radius:6px;
   background:inherit;
+}
+.emblem-process-card video{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent),linear-gradient(transparent,#000 6% 94%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent),linear-gradient(transparent,#000 6% 94%,transparent);
+  mask-composite:intersect;
 }
 .emblem-material-card figcaption{
   position:absolute;
