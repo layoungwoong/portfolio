@@ -2649,3 +2649,37 @@ html[lang=ko] .resume-links a[lang=en],html[lang=en] .resume-links a[lang=ko]{di
 .job-details{min-width:0}
 .job-overview{max-width:640px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}
 .job-overview .job-item-title{font-size:18px;line-height:1.35;text-wrap:balance;margin-bottom:10px}
+
+/* Career: role overview, project index, individual contributions */
+.job-details{max-width:640px}
+.job-overview{border:0;margin:0;padding-bottom:16px}
+.job-details summary{
+  display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;
+  min-height:44px;line-height:1.45;transition:color .2s;
+}
+.job-details summary::-webkit-details-marker{display:none}
+.job-details summary:focus-visible{outline:2px solid white;outline-offset:3px}
+.job-details summary::after{
+  content:"";flex:none;width:12px;height:12px;margin-left:auto;
+  background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,
+             linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;
+}
+.job-details details[open]>summary::after{background-size:100% 1.5px,0 0}
+.job-projects>summary{
+  width:fit-content;border:1px solid #ffffff42;border-radius:30px;padding:0 17px;
+  font-size:13px;font-weight:500;
+}
+.job-projects[open]>summary,.job-details summary:hover{border-color:var(--accent);color:#ff4949}
+.job-projects .project-count{font-size:11px;color:#aaa;margin-right:10px}
+.job-projects .job-list{margin-top:18px;border-bottom:1px solid var(--line)}
+.job-projects .job-list>li{margin:0;border-top:1px solid var(--line)}
+.job-project>summary{padding:15px 2px;font-size:14px;flex-wrap:wrap}
+.job-project .job-item-title{margin:0;flex:1;min-width:0;font-size:15px;text-wrap:pretty}
+.job-project .when{display:block;margin:4px 0 0;color:#aaa}
+.job-project .freelance-client-logo{margin:0}
+.job-project .job-item-desc{padding-bottom:16px}
+.job-project .job-youtube-link{margin:0 0 18px}
+@media(max-width:560px){
+  .job-project .freelance-client-logo{width:100%}
+  .job-project>summary .career-label{font-size:13px;color:#ccc}
+}

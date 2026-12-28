@@ -1,6 +1,18 @@
 /* Korean editorial copy. Keys match English text, case-insensitively.
  * Keep brand/product names, student work titles, figures and asset URLs intact. */
 window.portfolioKorean = {
+  "Digital Design & Motion Production": "디지털 디자인 및 모션 제작",
+  "3D Media Art & Visual Design": "공공 공간 미디어아트 및 시각 디자인",
+  "Video Editing & Channel Management": "영상 편집 및 채널 운영",
+  "I designed app onboarding screens and produced films for live events, brand campaigns and immersive venues.": "앱 온보딩 화면을 디자인하고 행사장 미디어월, 브랜드 캠페인, 체험 공간에 쓰이는 영상을 제작했습니다.",
+  "I planned and produced 3D installations for public spaces, created proposal visuals and managed print production.": "공공 공간에 들어가는 3D 미디어아트를 기획·제작하고, 제안용 시안 제작과 인쇄물 디자인·발주를 담당했습니다.",
+  "I edited entertainment videos, managed a YouTube channel and adapted subtitles and graphics for international audiences.": "예능 영상을 편집하고 유튜브 채널을 운영했습니다. 해외 방영을 위해 자막과 그래픽을 영어로 옮겼습니다.",
+  "App onboarding": "앱 온보딩",
+  "Event media wall": "행사 미디어월",
+  "Brand film & social reels": "브랜드 필름 및 SNS 릴스",
+  "Immersive video": "체험 공간 영상",
+  "Selected projects": "주요 프로젝트",
+  "View project": "작업물 보기",
   "I design brand identities, 3D motion and digital content for screens and spaces.": "브랜드 아이덴티티와 3D 모션, 디지털 콘텐츠를 디자인하고 화면에서 공간까지 확장합니다.",
   "I’m a brand content designer based in Seoul. I start with what people should remember about a brand, then build a visual idea around it. I use 3D, motion and graphic design to give that idea a different rhythm on a phone, a stage screen or a wall, while keeping the brand recognizable.": "서울에서 브랜드 콘텐츠를 기획하고 디자인합니다. 사람들이 브랜드를 어떻게 기억하면 좋을지 생각하는 데서 작업을 시작합니다.\n하나의 아이디어를 3D와 모션, 그래픽으로 풀어내고, 작은 휴대폰 화면부터 무대와 전시 공간까지 각 환경에 맞춰 구도와 움직임을 다듬습니다.",
   "My work spans broadcast video, large-scale media art and fashion technology. At CLO Virtual Fashion, I create event identities and digital campaigns with teams across markets.": "방송 영상, 대형 미디어아트, 패션 테크 분야에서 콘텐츠를 제작해 왔습니다. 현재 CLO Virtual Fashion의 브랜드 커뮤니케이션 팀에서 해외 팀과 함께 글로벌 행사 비주얼과 디지털 캠페인을 만듭니다.",
