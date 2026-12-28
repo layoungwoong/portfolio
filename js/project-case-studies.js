@@ -55,29 +55,29 @@
         ['p24-5','Beyond the Canvas','Painting translated into digital fashion.'],
         ['p24-4','Korean Heritage','Traditional crafts as digital haute couture.']
       ])}
-      <p class="cs-caption">Student team collections · Cohort 1 report, pp. 21–26 · Select an image to view the full work.</p></section>
+      <p class="cs-caption">Student team collections · Select an image to view the full work.</p></section>
       <section>${heading('06 / AMBASSADOR VOICES','What participants took away.')}
       <div class="cs-feedback-layout"><div class="cs-quote-list">
-        <blockquote><p>“Loved the welcome merch at the opening ceremony!”</p><cite>Participant feedback · Report p. 36</cite></blockquote>
-        <blockquote><p>“Team missions significantly improved my CLO skills, and creating a lookbook with my team was a great experience.”</p><cite>Participant feedback · Report p. 32</cite></blockquote>
-        <blockquote><p>“Communicating with students from different majors really broadened my perspective.”</p><cite>Participant feedback · Report p. 36</cite></blockquote>
+        <blockquote><p>“Loved the welcome merch at the opening ceremony!”</p><cite>Participant feedback</cite></blockquote>
+        <blockquote><p>“Team missions significantly improved my CLO skills, and creating a lookbook with my team was a great experience.”</p><cite>Participant feedback</cite></blockquote>
+        <blockquote><p>“Communicating with students from different majors really broadened my perspective.”</p><cite>Participant feedback</cite></blockquote>
       </div><div class="cs-photo-stack">${reportPhoto('p38-2','PEER CONVERSATIONS')}${reportPhoto('p38-10','SHARING WORK AND IDEAS')}</div></div>
       <div class="cs-survey"><div><span>Very satisfied</span><b>80%</b></div><div><span>Highly helpful for growth</span><b>86.7%</b></div><div><span>Highly likely to recommend</span><b>93.3%</b></div></div>
-      <p class="cs-caption">Program survey results, as reported in the Cohort 1 report, p. 30.</p></section>
+      <p class="cs-caption">Cohort 1 participant survey</p></section>
       <section>${heading('07 / ACCESSIBILITY','Participation through more than one channel.')}
       <div class="cs-access-layout"><div>
       ${flow([['Written communication','The program team used Discord messaging as the central channel for accessible communication.'],['Live interpretation','Professional sign language interpreters supported every in-person session.']])}
       <p class="cs-note">Visual identity was one part of a broader participant experience. The team paired written channels with real-time interpretation to support inclusive communication.</p>
       </div><div class="cs-photo-stack">${reportPhoto('p37-1','A HANDWRITTEN LETTER FROM AN AMBASSADOR')}${reportPhoto('p38-3','A SHARED LEARNING ENVIRONMENT')}</div></div>
-      <p class="cs-caption">Team-level accessibility practices · Report p. 37; event photography from p. 38.</p></section>
+      </section>
       <section>${heading('08 / OUTPUT & INSIGHTS','What the program produced—and what it taught us.')}
       <p class="cs-note">Program-wide outcomes from student-created content. These figures describe the collective program, rather than the impact of the visual identity alone.</p>
       <div class="cs-results-grid"><div class="cs-result-block"><h4>Published content</h4><p class="cs-result-summary">128 pieces <span>against a target of 60–120</span></p>
       ${bars([['Instagram',80],['Blog',32],['YouTube',16]],80)}
-      <p class="cs-caption">Includes in-person meetup recaps · Report p. 40.</p></div>
+      <p class="cs-caption">Includes in-person meetup recaps.</p></div>
       <div class="cs-result-block"><h4>Reach & completion</h4><dl class="cs-result-list"><div><dt>All projects completed</dt><dd>100%</dd></div><div><dt>Views measured 7 days after posting</dt><dd>112,583</dd></div><div><dt>Cumulative video views, Aug 2026</dt><dd>284,000</dd></div></dl><p class="cs-caption">7-day results cover March–May assignments; June excluded. August totals cover Reels, Shorts, and videos; blogs excluded. The two totals use different scopes.</p></div></div>
-      ${flow([['Show the process','The report found that process, trial-and-error, and problem-solving content outperformed final showcases.'],['Look beyond followers','A CLO-focused account with 270 followers generated 106K views. Craft and content strategy mattered.'],['Match the format','Instagram offered volatile reach; blogs provided steadier search-driven discovery. Evaluate each format accordingly.']])}
-      <p class="cs-caption">Program review findings and recommendations · Report pp. 41–43.</p></section>
+      ${flow([['Show the process','Process, trial-and-error, and problem-solving content outperformed final showcases.'],['Look beyond followers','A CLO-focused account with 270 followers generated 106K views. Craft and content strategy mattered.'],['Match the format','Instagram offered volatile reach; blogs provided steadier search-driven discovery. Evaluate each format accordingly.']])}
+      </section>
       <section>${heading('09 / FIELD NOTES','A program experienced together.')}
       <div class="cs-event-mosaic">${reportPhoto('p38-4','HANDS-ON CREATION')}${reportPhoto('p38-6','WORKSHOP CONVERSATIONS')}${reportPhoto('p38-9','PROGRAM MATERIALS')}</div>
       <div class="cs-collection-summary">${reportPhoto('p26-0','COLLECTION OVERVIEW · STUDENT-CREATED WORK')}<div><span>COHORT 01 / 2026</span><h4>One identity.<br>Many individual voices.</h4><p>A shared visual framework connected the program’s materials while leaving room for the ambassadors’ own creative expression.</p></div></div></section>`,
