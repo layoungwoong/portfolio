@@ -36,7 +36,7 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const dimensions = new THREE.Vector2();
     const uniforms = {
-      source:{value:target.texture}, texel:{value:new THREE.Vector2()}, tick:{value:0}, fringe:{value:0}
+      source:{value:target.texture}, texel:{value:new THREE.Vector2()}, tick:{value:0}, fringe:{value:0}, colorMix:{value:0}
     };
     const material = new THREE.ShaderMaterial({
       uniforms, depthTest:false, depthWrite:false, blending:THREE.NoBlending,
@@ -47,7 +47,7 @@
       fragmentShader:`
         uniform sampler2D source;
         uniform vec2 texel;
-        uniform float tick, fringe;
+        uniform float tick, fringe, colorMix;
         varying vec2 coord;
         float filmLuma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
         float noiseAt(vec2 p){
@@ -58,8 +58,8 @@
         void main(){
           vec4 base=texture2D(source,coord);
           if(base.a<.001){gl_FragColor=vec4(0.);return;}
-          // Only EARPHONE and LINES retain chroma in the scene pass.
-          if(base.r>base.g+.002){
+          // Keep the red cable in color before and during the reveal.
+          if(base.r>base.g*1.15+.002){
             gl_FragColor=vec4(base.rgb/base.a,base.a);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
@@ -81,7 +81,10 @@
           vec2 px=gl_FragCoord.xy+tick*vec2(17.,43.);
           float grain=noiseAt(px)+noiseAt(px*.57+57.)-1.;
           gray+=grain*(.045+.15*gray*(1.-gray)*4.);
-          vec3 rgb=vec3(gray);
+          // Restore chroma without changing film luminance or grain.
+          vec3 original=sqrt(max(base.rgb/base.a,vec3(0.)));
+          vec3 chroma=original-vec3(filmLuma(original));
+          vec3 rgb=vec3(gray)+chroma*colorMix;
           if(fringe>0.){
             vec2 shift=(coord-.5)*texel*36.*fringe;
             float red=filmLuma(texture2D(source,coord+shift).rgb);
@@ -99,6 +102,8 @@
       renderer.getDrawingBufferSize(dimensions);
       target.setSize(dimensions.x,dimensions.y);
       uniforms.texel.value.setScalar(renderer.getPixelRatio()).divide(dimensions);
+      const t=transitioning ? Math.min(1,(performance.now()-colorStart)/400) : 0;
+      uniforms.colorMix.value=t*t*(3-2*t);
       uniforms.fringe.value=transitioning && !reduced.matches
         ? Math.sin(Math.PI*Math.max(0,Math.min(1,(playhead-TIME.clickStart-.51)/.62))) : 0;
       uniforms.tick.value=reduced.matches ? 0 : Math.floor(performance.now()*.016)%1024;
@@ -108,6 +113,7 @@
       renderer.render(screen,flatCamera);
     };
   }
+  let colorStart = 0;
   let transitioning = false;
   let navigating = false;
   function enterPortfolio(){
@@ -290,7 +296,7 @@
             material.metalness = 0;
             material.roughness = .45;
           }
-          if(name !== 'MATERIAL.003'){
+          if(name !== 'MATERIAL.003' && !bodyMaterials.has(name) && !metalMaterials.has(name) && !blackMaterials.has(name)){
             material.onBeforeCompile = shader => {
               shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>',
                 '#include <opaque_fragment>\n gl_FragColor.rgb = vec3(dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722)));');
@@ -356,6 +362,7 @@
   stage.addEventListener('click', event=>{
     event.preventDefault();
     if(transitioning) return;
+    colorStart = performance.now();
     transitioning = true;
     stage.classList.add('is-entering');
     const duration=modelReady ? TIME.clickEnd-TIME.clickStart : .9;
