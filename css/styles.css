@@ -2549,7 +2549,7 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
 }
 
 .about-greeting{display:flex;align-items:center;gap:clamp(12px,1.5vw,22px);margin-bottom:22px}
-.about-classic-hero-copy .about-greeting .page-title{margin:0;min-width:0}
+.about-classic-hero-copy .about-greeting .page-title{margin:0;min-width:0;white-space:nowrap;line-height:1.07}
 .about-portrait{flex:none;width:clamp(81px,9vw,120px);aspect-ratio:1;position:relative;perspective:480px}
 .about-portrait img{display:block;width:100%;height:100%;object-fit:cover}
 .about-portrait img{clip-path:circle(32% at 54% 34%);transform:scale(1.56) translate(-4%,16%)}
@@ -2565,5 +2565,9 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
   100%{opacity:1;transform:perspective(500px) translateY(0) rotateY(0) scale(1)}
 }
 @media(max-width:540px){
-  .about-classic-hero-copy .about-greeting .page-title{font-size:clamp(23px,6.8vw,33px);text-wrap:balance}
+  .about-classic-hero-copy .about-greeting .page-title{font-size:clamp(23px,6.8vw,33px)}
+}
+
+@media(max-width:700px){
+  html[lang="en"] .about-classic-hero-copy .about-greeting .page-title{font-size:min(42px,calc((100vw - 155px) / 7.85))}
 }
