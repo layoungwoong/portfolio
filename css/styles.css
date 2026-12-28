@@ -29,7 +29,7 @@
 @font-face{font-family:'Termina Local';src:local('Termina'),local('Termina Test');font-style:normal;font-weight:600;font-display:swap}
 .hero-main{
   overflow:hidden;
-  background:linear-gradient(135deg,#000 0%,#96c7d0 52%,#3d3d3d 100%);
+  background:linear-gradient(135deg,#000 0%,#bdbdbd 52%,#3d3d3d 100%);
   isolation:isolate;
 }
 .grainient-background{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}

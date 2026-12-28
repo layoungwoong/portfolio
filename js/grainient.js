@@ -88,11 +88,11 @@ void main(){vec4 o=vec4(0.0);mainImage(o,gl_FragCoord.xy);fragColor=o;}`;
       uGrainAnimated:{value:0},uContrast:{value:1.5},uGamma:{value:1},
       uSaturation:{value:1},uCenterOffset:{value:new Float32Array([0,0])},uZoom:{value:.9},
       uColor1:{value:new Float32Array(hexToRgb('#000000'))},
-      uColor2:{value:new Float32Array(hexToRgb('#96c7d0'))},
+      uColor2:{value:new Float32Array(hexToRgb('#bdbdbd'))},
       uColor3:{value:new Float32Array(hexToRgb('#3d3d3d'))}
     }});
     const mesh = new Mesh(gl,{geometry:new Triangle(gl),program});
-    const iceBlue = hexToRgb('#96c7d0');
+    const neutralGray = hexToRgb('#bdbdbd');
     const enterRed = hexToRgb('#db0000');
     let enterStartedAt = 0;
     const onEnter = ()=>{
@@ -116,9 +116,9 @@ void main(){vec4 o=vec4(0.0);mainImage(o,gl_FragCoord.xy);fragColor=o;}`;
         const progress=Math.min(1,(now-enterStartedAt)/500);
         const eased=progress*progress*(3-2*progress);
         program.uniforms.uColor2.value=new Float32Array([
-          iceBlue[0]+(enterRed[0]-iceBlue[0])*eased,
-          iceBlue[1]+(enterRed[1]-iceBlue[1])*eased,
-          iceBlue[2]+(enterRed[2]-iceBlue[2])*eased
+          neutralGray[0]+(enterRed[0]-neutralGray[0])*eased,
+          neutralGray[1]+(enterRed[1]-neutralGray[1])*eased,
+          neutralGray[2]+(enterRed[2]-neutralGray[2])*eased
         ]);
         container.dataset.enterBlend=eased.toFixed(3);
       }
