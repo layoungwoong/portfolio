@@ -232,7 +232,7 @@
     },
     "日月五峰圖 · Irworobongdo": {
       "slug": "incheon",
-      "heading": "일월오봉도 · Irworobongdo",
+      "heading": "Irworobongdo",
       "discipline": "Media Art",
       "role": "My proposal to reinterpret Irworobongdo was selected. I led planning and production for the Terminal 1 arrivals hall.",
       "outcome": "January–February 2024 · 4RX"
@@ -347,6 +347,13 @@
     }
     button.dataset.work=project.slug;
     button.insertAdjacentHTML('beforeend',`<span class="work-label"><strong>${project.heading}</strong><small>${project.discipline} · ${project.year}</small></span>`);
+    if (project.slug === 'incheon') {
+      const label = button.querySelector('.work-label strong');
+      label.classList.add('painting-title');
+      button.removeAttribute('aria-label');
+      label.id = 'incheon-card-title';
+      button.setAttribute('aria-labelledby', label.id);
+    }
     button.addEventListener('click', () => {
       const url=new URL(location.href);
       url.hash='';
@@ -512,7 +519,9 @@
     gallery.hidden = project.gallery.length === 0;
     if (project.gallery.length) initGalleryControls();
     category.textContent = `${project.discipline} · ${project.year}`;
+    title.classList.toggle('painting-title', project.slug === 'incheon');
     title.textContent=project.heading;
+    if (project.slug === 'incheon') window.portfolioI18n?.apply(title);
     if(project.discipline==='Event Identity'){
       category.textContent+=project.slug==='ny'?' · CLO':' · Marvelous Designer';
     }
