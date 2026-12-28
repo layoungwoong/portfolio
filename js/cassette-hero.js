@@ -24,6 +24,73 @@
   let targetPlayhead = TIME.hoverStart;
   let playhead = TIME.hoverStart;
   let modelReady = false;
+  let renderFilm;
+
+  // Keep the film treatment inside the transparent cassette canvas.
+  function createFilmPass(THREE){
+    const hdr = renderer.extensions.has('EXT_color_buffer_float');
+    const target = new THREE.WebGLRenderTarget(1,1,{
+      type:hdr ? THREE.HalfFloatType : THREE.UnsignedByteType,
+      samples:Math.min(2,renderer.capabilities.maxSamples)
+    });
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const dimensions = new THREE.Vector2();
+    const uniforms = {
+      source:{value:target.texture}, texel:{value:new THREE.Vector2()}, tick:{value:0}
+    };
+    const material = new THREE.ShaderMaterial({
+      uniforms, depthTest:false, depthWrite:false, blending:THREE.NoBlending,
+      vertexShader:`
+        varying vec2 coord;
+        void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
+      `,
+      fragmentShader:`
+        uniform sampler2D source;
+        uniform vec2 texel;
+        uniform float tick;
+        varying vec2 coord;
+        float filmLuma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
+        float noiseAt(vec2 p){
+          vec3 v=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
+          v+=dot(v,v.yzx+33.33);
+          return fract((v.x+v.y)*v.z);
+        }
+        void main(){
+          vec4 base=texture2D(source,coord);
+          if(base.a<.001){gl_FragColor=vec4(0.);return;}
+          float light=filmLuma(base.rgb/base.a);
+          float glow=0.;
+          for(int i=0;i<8;i++){
+            float a=float(i)*2.39996;
+            vec2 offset=vec2(cos(a),sin(a))*sqrt(float(i)+1.)*1.65;
+            vec4 tap=texture2D(source,coord+offset*texel);
+            glow+=smoothstep(.42,1.2,filmLuma(tap.rgb))*tap.a;
+          }
+          gl_FragColor=vec4(vec3(light*.53+.005*glow),base.a);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+          float gray=clamp((gl_FragColor.r-.47)*1.14+.47,0.,1.);
+          vec2 px=gl_FragCoord.xy+tick*vec2(17.,43.);
+          float grain=noiseAt(px)+noiseAt(px*.57+57.)-1.;
+          gray+=grain*(.045+.15*gray*(1.-gray)*4.);
+          gl_FragColor=vec4(vec3(clamp(gray,0.,1.)*base.a),base.a);
+        }
+      `
+    });
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(2,2),material);
+    screen.frustumCulled=false;
+    const flatCamera=new THREE.Camera();
+    return ()=>{
+      renderer.getDrawingBufferSize(dimensions);
+      target.setSize(dimensions.x,dimensions.y);
+      uniforms.texel.value.setScalar(renderer.getPixelRatio()).divide(dimensions);
+      uniforms.tick.value=reduced.matches ? 0 : Math.floor(performance.now()*.016)%1024;
+      renderer.setRenderTarget(target);
+      renderer.render(scene,camera);
+      renderer.setRenderTarget(null);
+      renderer.render(screen,flatCamera);
+    };
+  }
   let transitioning = false;
   let mixer = null;
   let tiltGroup = null;
@@ -94,7 +161,7 @@
     if(mixer) mixer.setTime(playhead);
     stage.dataset.currentFrame = (playhead * FPS).toFixed(2);
     stage.dataset.tilt = `${(currentTiltX * 180 / Math.PI).toFixed(2)},${(currentTiltY * 180 / Math.PI).toFixed(2)}`;
-    if(renderer && scene && camera) renderer.render(scene, camera);
+    if(modelReady) renderFilm();
   }
 
   async function initWebGLModel(){
@@ -243,8 +310,9 @@
       new ResizeObserver(resize).observe(viewer);
       resize();
       clock = new THREE.Clock();
+      renderFilm = createFilmPass(THREE);
+      renderFilm();
       modelReady = true;
-      renderer.render(scene, camera);
       requestAnimationFrame(() => stage.classList.add('has-webgl-model'));
     } catch(error) {
       viewer.replaceChildren();
