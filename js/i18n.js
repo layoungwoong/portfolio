@@ -19,7 +19,7 @@
     '.work-summary', '.work-outcome', '.process-notes p', '.page-desc', '.job-item-desc', '.project-dialog-description',
     '.project-dialog-subtitle', '.proj-item-desc', '.channel-note p', '.channel-note small',
     '.extra-card p', '.about-card-education p', '.about-contact-intro p',
-    '.cs-note', '.cs-caption', '.cs-flow p', '.cs-round p',
+    '.cs-barrier', '.cs-access-layout figcaption', '.cs-access-layout h4', '.cs-note', '.cs-caption', '.cs-flow p', '.cs-round p',
     '.cs-student-grid figcaption span', '.cs-collection-summary p',
     '.cs-network-details p', '.connect-feature-copy p', '.emblem-section-heading p',
     '.cs-heading h3', '.emblem-section-heading h3',

@@ -2596,10 +2596,6 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
 }
 
 /* Navigation, work index and case summaries */
-.skip-intro{position:absolute;color:white;font-size:12px;letter-spacing:.08em;text-shadow:0 1px 6px #000}
-.skip-intro{z-index:8;right:clamp(12px,3vw,48px);top:22px;padding:10px 14px;border-radius:40px;background:#111a}
-html[lang=ko] .skip-intro [lang=en],html[lang=en] .skip-intro [lang=ko],.entering-work .skip-intro{display:none}
-@media(max-width:540px){.skip-intro{top:17px;right:6px;font-size:11px;letter-spacing:0;padding:12px 8px}}
 .selected-work-card{position:relative;align-self:start}
 .work-label{display:grid;gap:4px;margin-top:12px}
 .work-label strong{font-size:15px;line-height:1.2;font-weight:500}
@@ -2623,7 +2619,6 @@ html[lang=ko] .skip-intro [lang=en],html[lang=en] .skip-intro [lang=ko],.enterin
   #workBrief,.process-notes{grid-template-columns:1fr;gap:16px}
   .project-inline-detail{scroll-margin-top:132px}
 }
-@media(max-width:360px){.skip-intro{font-size:10px;padding-inline:4px;right:3px}}
 
 .channel-note h2{color:var(--accent)}
 html[lang=ko] .resume-links a[lang=en],html[lang=en] .resume-links a[lang=ko]{display:none}
@@ -2640,3 +2635,7 @@ html[lang=ko] .resume-links a[lang=en],html[lang=en] .resume-links a[lang=ko]{di
 @media(prefers-reduced-motion:reduce){
   .cursor-dot.near-cassette::before,.cursor-dot.near-cassette::after{animation:none}
 }
+.cs-access-layout .cs-barrier{color:var(--cs-accent);font-size:clamp(18px,2vw,23px);font-weight:500;line-height:1.25;margin:0}
+.cs-access-layout .cs-photo-stack figure img{aspect-ratio:auto}
+.cs-access-layout .cs-photo-stack figcaption{padding:7px 0 12px;color:#ccc;font-size:12px;word-break:keep-all}
+@media(max-width:700px){.cs-access-layout .cs-photo-stack{grid-template-columns:1fr}}

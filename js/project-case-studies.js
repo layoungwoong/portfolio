@@ -20,23 +20,27 @@
   const heading = (number,title) => `<header class="cs-heading"><span>${number}</span><h3>${title}</h3></header>`;
   const film = (id,label) => `<div class="cs-film"><iframe loading="lazy" src="https://www.youtube.com/embed/${id}?rel=0" title="${label}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">${label} ↗</a></div>`;
   const studentWork = (items) => `<div class="cs-student-grid">${items.map(([file,title,description]) => `<figure><a href="images/case-studies/ambassador/${file}.jpg" target="_blank" rel="noopener noreferrer"><img src="images/case-studies/ambassador/${file}.jpg" alt="Student team work: ${title}" loading="lazy"${file === 'p21-4' ? ' style="object-position:right center"' : ''}></a><figcaption><strong>${title}</strong><span>${description}</span></figcaption></figure>`).join('')}</div>`;
-  const reportPhoto = (file,caption) => `<figure><a href="images/case-studies/ambassador/${file}.jpg" target="_blank" rel="noopener noreferrer"><img src="images/case-studies/ambassador/${file}.jpg" alt="${caption}" loading="lazy"></a><figcaption>${caption}</figcaption></figure>`;
+  const reportPhoto = (file,caption) => `<figure><a aria-labelledby="caption-${file}" href="images/case-studies/ambassador/${file}.jpg" target="_blank" rel="noopener noreferrer"><img src="images/case-studies/ambassador/${file}.jpg" alt="${caption}" loading="lazy"></a><figcaption id="caption-${file}">${caption}</figcaption></figure>`;
   const bars = (rows, max) => `<div class="cs-bars">${rows.map(([label,value])=>`<div><span>${label}</span><div class="cs-bar-track"><i style="width:${value/max*100}%"></i></div><b>${value}</b></div>`).join('')}</div>`;
   window.portfolioCaseStudies = {
     'CLO Student Ambassador': `
       ${stats([['100%','VISUAL DESIGN'],['Sole visual designer / 3 organizers','TEAM'],['Mar 14 – Jul 3, 2026','PROGRAM PERIOD']])}
       <section>${heading('01 / CONCEPT','A student’s imagination, beyond the physical world.')}
       ${flow([['Product','CLO’s 3D garment simulation.'],['Idea','A student creating garments while seated on a cloud.'],['System','One concept, expressed in two visual styles.']])}</section>
-      <section>${heading('02 / TWO EXPRESSIONS','One idea. Two visual languages.')}
+      <section>${heading('02 / VISUAL DIRECTION','One idea. Two visual languages.')}
       <div class="cs-pair">${pic('images/case-studies/ambassador-photo.jpg','A / AI PHOTOGRAPHY · ATMOSPHERE & IMMERSION')}${pic('images/thumbnails/clo-student-ambassador-new.png','B / KITSCH GRAPHICS · YOUTHFUL ENERGY')}</div>
       <p class="cs-note">A shared concept connects both styles. AI-generated photography sets the mood; simplified, kitschy graphics bring a youthful tone to student-facing touchpoints.</p></section>
-      <section>${heading('03 / APPLICATION','From key visual to merchandise.')}
+      <section>${heading('03 / MERCHANDISE & APPLICATION','From key visual to merchandise.')}
       <div class="cs-pair">${pic('images/carousel/clo-student-ambassador-07.jpg','VISUAL & MERCHANDISE SYSTEM')}${pic('images/carousel/clo-student-ambassador-04.jpg','PROGRAM MERCHANDISE')}</div>
       ${flow([['Key visual','Developed the concept and both visual versions.'],['Merchandise','Designed and produced the program merchandise.'],['Guidelines','Presented design guidelines to participants.']])}</section>
-      <section>${heading('04 / PROGRAM','Bringing the identity into the student experience.')}
+      <section>${heading('04 / PROGRAM EXPERIENCE','Bringing the identity into the student experience.')}
       <div class="cs-timeline"><div><b>Mar 14</b><span>Opening</span></div><div><b>May 09</b><span>Workshop</span></div><div><b>Jul 03</b><span>Closing</span></div></div>
-      <p class="cs-caption">2026 · Recruitment: Feb 2–27 · Selection: Mar 2–5 · Program: Mar 14–Jul 3</p>
-      <div class="cs-pair">${pic('images/carousel/clo-student-ambassador-05.jpg','DESIGN GUIDELINES IN PRACTICE')}${pic('images/carousel/clo-student-ambassador-03.jpg','CLO STUDENT AMBASSADOR COMMUNITY')}</div></section>
+      <div class="cs-pair">${pic('images/carousel/clo-student-ambassador-05.jpg','DESIGN GUIDELINES IN PRACTICE')}${pic('images/carousel/clo-student-ambassador-03.jpg','CLO STUDENT AMBASSADOR COMMUNITY')}</div>
+      <div class="cs-access-layout"><div>
+      <h4 class="cs-barrier">Barrier-Free Communication</h4><p class="cs-note">The cohort included a student with a visual impairment. To give students more than one way to follow discussions, the team combined online messaging with support at in-person events.</p>
+      ${flow([['Written communication','The program team used Discord messaging as the central channel for accessible communication.'],['Live interpretation','Professional sign language interpreters supported every in-person session.']])}
+      </div><div class="cs-photo-stack">${reportPhoto('p37-1','A handwritten letter from a student with a visual impairment')}${reportPhoto('p38-3','Sign language interpretation during an in-person session')}</div></div>
+      </section>
       <section>${heading('05 / STUDENT WORK','A platform for different creative voices.')}
       <p class="cs-note">Five teams developed two rounds of digital fashion collections. The work below was created by student ambassadors; my role was the program’s visual identity and design guidance.</p>
       <div class="cs-round"><span>ROUND 01</span><p>Original stories, from identity and belonging to nature and imagined futures.</p></div>
@@ -56,31 +60,20 @@
         ['p24-4','Korean Heritage','Traditional crafts as digital haute couture.']
       ])}
       <p class="cs-caption">Student team collections · Select an image to view the full work.</p></section>
-      <section>${heading('06 / AMBASSADOR VOICES','What participants took away.')}
-      <div class="cs-feedback-layout"><div class="cs-quote-list">
-        <blockquote><p>“Loved the welcome merch at the opening ceremony!”</p><cite>Participant feedback</cite></blockquote>
-        <blockquote><p>“Team missions significantly improved my CLO skills, and creating a lookbook with my team was a great experience.”</p><cite>Participant feedback</cite></blockquote>
-        <blockquote><p>“Communicating with students from different majors really broadened my perspective.”</p><cite>Participant feedback</cite></blockquote>
-      </div><div class="cs-photo-stack">${reportPhoto('p38-2','PEER CONVERSATIONS')}${reportPhoto('p38-10','SHARING WORK AND IDEAS')}</div></div>
-      <div class="cs-survey"><div><span>Very satisfied</span><b>80%</b></div><div><span>Highly helpful for growth</span><b>86.7%</b></div><div><span>Highly likely to recommend</span><b>93.3%</b></div></div>
-      <p class="cs-caption">Cohort 1 participant survey</p></section>
-      <section>${heading('07 / ACCESSIBILITY','Participation through more than one channel.')}
-      <div class="cs-access-layout"><div>
-      ${flow([['Written communication','The program team used Discord messaging as the central channel for accessible communication.'],['Live interpretation','Professional sign language interpreters supported every in-person session.']])}
-      <p class="cs-note">Visual identity was one part of a broader participant experience. The team paired written channels with real-time interpretation to support inclusive communication.</p>
-      </div><div class="cs-photo-stack">${reportPhoto('p37-1','A HANDWRITTEN LETTER FROM AN AMBASSADOR')}${reportPhoto('p38-3','A SHARED LEARNING ENVIRONMENT')}</div></div>
-      </section>
-      <section>${heading('08 / OUTPUT & INSIGHTS','What the program produced—and what it taught us.')}
+      <section>${heading('06 / IMPACT & RESULTS','What the program produced—and what it taught us.')}
       <p class="cs-note">Program-wide outcomes from student-created content. These figures describe the collective program, rather than the impact of the visual identity alone.</p>
       <div class="cs-results-grid"><div class="cs-result-block"><h4>Published content</h4><p class="cs-result-summary">128 pieces <span>against a target of 60–120</span></p>
       ${bars([['Instagram',80],['Blog',32],['YouTube',16]],80)}
       <p class="cs-caption">Includes in-person meetup recaps.</p></div>
       <div class="cs-result-block"><h4>Reach & completion</h4><dl class="cs-result-list"><div><dt>All projects completed</dt><dd>100%</dd></div><div><dt>Views measured 7 days after posting</dt><dd>112,583</dd></div><div><dt>Cumulative video views, Aug 2026</dt><dd>284,000</dd></div></dl><p class="cs-caption">7-day results cover March–May assignments; June excluded. August totals cover Reels, Shorts, and videos; blogs excluded. The two totals use different scopes.</p></div></div>
+      <div class="cs-survey"><div><span>Very satisfied</span><b>80%</b></div><div><span>Highly helpful for growth</span><b>86.7%</b></div><div><span>Highly likely to recommend</span><b>93.3%</b></div></div>
+      <p class="cs-caption">Cohort 1 participant survey</p>
+      <div class="cs-feedback-layout"><div class="cs-quote-list">
+        <blockquote><p>“Loved the welcome merch at the opening ceremony!”</p><cite>Participant feedback</cite></blockquote>
+        <blockquote><p>“Team missions significantly improved my CLO skills, and creating a lookbook with my team was a great experience.”</p><cite>Participant feedback</cite></blockquote>
+      </div><div class="cs-photo-stack">${reportPhoto('p38-2','PEER CONVERSATIONS')}${reportPhoto('p38-10','SHARING WORK AND IDEAS')}</div></div>
       ${flow([['Show the process','Process, trial-and-error, and problem-solving content outperformed final showcases.'],['Look beyond followers','A CLO-focused account with 270 followers generated 106K views. Craft and content strategy mattered.'],['Match the format','Instagram offered volatile reach; blogs provided steadier search-driven discovery. Evaluate each format accordingly.']])}
-      </section>
-      <section>${heading('09 / FIELD NOTES','A program experienced together.')}
-      <div class="cs-event-mosaic">${reportPhoto('p38-4','HANDS-ON CREATION')}${reportPhoto('p38-6','WORKSHOP CONVERSATIONS')}${reportPhoto('p38-9','PROGRAM MATERIALS')}</div>
-      <div class="cs-collection-summary">${reportPhoto('p26-0','COLLECTION OVERVIEW · STUDENT-CREATED WORK')}<div><span>COHORT 01 / 2026</span><h4>One identity.<br>Many individual voices.</h4><p>A shared visual framework connected the program’s materials while leaving room for the ambassadors’ own creative expression.</p></div></div></section>`,
+      </section>`,
     'CLO Summit NY': `
       ${stats([['Approx. 4 months / 2025','INVOLVEMENT'],['80%','KEY VISUAL'],['100%','HERO FILM']])}
       <section>${heading('01 / FROM GARMENT TO IDENTITY','A garment becomes the event’s visual identity.')}
