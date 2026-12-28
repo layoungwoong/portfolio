@@ -131,6 +131,8 @@
   const clamp01 = value=>Math.min(1, Math.max(0, value));
   const smoothstep = value=>value * value * (3 - 2 * value);
 
+  const dot = document.getElementById('cursorDot');
+  function clearRipple(){ dot?.classList.remove('near-cassette'); }
   function updatePointer(event){
     if(transitioning) return;
     const rect = stage.getBoundingClientRect();
@@ -139,6 +141,9 @@
     const dx = event.clientX - (rect.left + rect.width / 2);
     const dy = event.clientY - (rect.top + rect.height / 2);
     const distance = Math.hypot(dx, dy);
+    const unit = Math.min(rect.width,rect.height);
+    const near = Math.hypot(dx/(unit*.21), (dy+rect.height*.05)/(unit*.28)) < 1;
+    dot?.classList.toggle('near-cassette',near && event.pointerType!=='touch');
     const innerRadius = Math.min(rect.width, rect.height) * .1;
     const outerRadius = Math.hypot(rect.width, rect.height) * .52;
 
@@ -153,6 +158,7 @@
   }
 
   function resetPointer(){
+    clearRipple();
     if(transitioning) return;
     proximity = 0;
     targetPlayhead = TIME.hoverStart;
@@ -357,11 +363,13 @@
     }
   }
 
+  window.addEventListener('blur',clearRipple);
   stage.addEventListener('pointermove', updatePointer);
   stage.addEventListener('pointerleave', resetPointer);
   stage.addEventListener('click', event=>{
     event.preventDefault();
     if(transitioning) return;
+    clearRipple();
     colorStart = performance.now();
     transitioning = true;
     stage.classList.add('is-entering');

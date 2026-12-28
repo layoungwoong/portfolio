@@ -205,84 +205,84 @@
     "Marvelous Designer User Summit Tokyo": {
       "slug": "tokyo",
       "heading": "Tokyo Summit",
-      "discipline": "Identity · AI motion",
+      "discipline": "Event Identity",
       "role": "I designed the key visual and coordinated production in Japanese, English and Korean.",
       "outcome": "One identity across the opening film, print, merchandise and venue graphics."
     },
     "CLO Student Ambassador": {
       "slug": "ambassador",
       "heading": "CLO Student Ambassador",
-      "discipline": "Campaign · AI imagery",
+      "discipline": "Brand Campaign",
       "role": "As the sole visual designer on a three-person team, I created both visual directions, merchandise and participant guidelines.",
       "outcome": "Program results · 284,000 video views by August 2026. 93.3% of survey respondents were highly likely to recommend the program."
     },
     "CLO Summit NY": {
       "slug": "ny",
-      "heading": "CLO Summit New York",
-      "discipline": "3D garment · Hero film",
+      "heading": "NewYork Summit",
+      "discipline": "Event Identity",
       "role": "I made the main 3D garment, rendered it for the key visual and produced the hero film independently.",
       "outcome": "The film opened the summit and played between sessions."
     },
     "CONNECT Instagram": {
       "slug": "connect",
       "heading": "CONNECT Instagram",
-      "discipline": "Editorial · Social video",
+      "discipline": "Social Content",
       "role": "I curated digital fashion assets for carousels and edited reels for designers and creators exploring CONNECT.",
       "outcome": "The HAZZYS campaign reel also screened in stores."
     },
     "日月五峰圖 · Irworobongdo": {
       "slug": "incheon",
-      "heading": "Incheon International Airport",
-      "discipline": "Irworobongdo · Media art",
+      "heading": "일월오봉도 · Irworobongdo",
+      "discipline": "Media Art",
       "role": "My proposal to reinterpret Irworobongdo was selected. I led planning and production for the Terminal 1 arrivals hall.",
       "outcome": "January–February 2024 · 4RX"
     },
     "Marvelous Designer User Summit": {
       "slug": "seoul",
-      "heading": "Seoul User Summit",
-      "discipline": "Event identity · Merchandise",
+      "heading": "Seoul Summit",
+      "discipline": "Event Identity",
       "role": "I proposed the creative direction and contributed about 80% of the key visual and merchandise design.",
       "outcome": "Seoul · Two months of production"
     },
     "3D Emblem Production": {
       "slug": "emblems",
       "heading": "3D Emblem Production",
-      "discipline": "Product identity · Motion",
+      "discipline": "3D Brand Design",
       "role": "I translated five flat product marks into 3D while preserving their silhouettes.",
       "outcome": "Three material studies per mark · Clay, acrylic and metal."
     },
     "Garden of Dolmens": {
       "slug": "dolmens",
       "heading": "Garden of Dolmens",
-      "discipline": "Exhibition · 3D animation",
+      "discipline": "Media Art",
       "role": "I planned the production schedule and introduced game-engine rendering to meet a three-month deadline.",
       "outcome": "A ten-minute 3D installation for Gochang Dolmen Museum."
     },
     "SEOULCon K-Beauty Boost": {
       "slug": "seoulcon",
       "heading": "SEOULCon K-Beauty Boost",
-      "discipline": "Panoramic media wall",
+      "discipline": "Media Art",
       "role": "I produced a panoramic film for the ultra-wide LED wall at DDP Art Hall 2.",
       "outcome": "Two weeks · Solo production"
     },
     "Sohn Won-yil": {
       "slug": "sohn",
       "heading": "Sohn Won-yil",
-      "discipline": "Museum · 3D modeling",
+      "discipline": "Media Art",
       "role": "I modeled the ship and period props for a naval history exhibition.",
       "outcome": "Naval History Exhibition Hall · 2023"
     },
     "Virtual Zoo Project": {
       "slug": "zoo",
       "heading": "Virtual Zoo",
-      "discipline": "Personal · 3D challenge",
+      "discipline": "3D Animation",
       "role": "I designed a new virtual zoo each day for a three-post Instagram grid.",
       "outcome": "Six zoos · 18 posts"
     },
     "重慶森林 · Chungking Express": {
       "slug": "chungking",
       "heading": "Chungking Express",
-      "discipline": "Student work · Moving poster",
+      "discipline": "Motion Design",
       "role": "I used an aquarium and symbolic objects to express the characters’ emotions in my first moving poster.",
       "outcome": "MBC 3D Video Content Producer Course · 2022"
     }
@@ -290,7 +290,6 @@
   const order = Object.keys(editorial);
   projects.forEach(project => Object.assign(project, editorial[project.title]));
   projects.sort((a,b)=>order.indexOf(a.title)-order.indexOf(b.title));
-  const firstArchive = projects.findIndex(project=>project.slug==='zoo');
   const grid = document.getElementById('selectedWorkGrid');
   const dialog = document.getElementById('projectGlassDialog');
   if (!grid || !dialog) return;
@@ -336,19 +335,12 @@
     button.className = 'selected-work-card reveal';
     button.style.setProperty('--reveal-delay', `${(index % 3) * 80}ms`);
     button.type = 'button';
-    button.setAttribute('aria-label', `View ${project.title}`);
+    button.setAttribute('aria-label', `View ${project.heading}`);
     button.setAttribute('aria-expanded', 'false');
     const thumbnail = project.thumbnail
       ? `<img src="${project.thumbnail}" alt="" loading="lazy">`
       : '';
     button.innerHTML = `<span class="selected-work-number">${String(index + 1).padStart(2, '0')}${project.isNew ? '<span class="selected-work-new" data-no-translate>NEW</span>' : ''}</span><span class="selected-work-thumb${project.thumbnail ? '' : ' is-empty'}">${thumbnail}</span>`;
-    if(index===firstArchive){
-      const archive=document.createElement('h2');
-      archive.className='archive-heading';
-      archive.id='archive';
-      archive.textContent='Archive & Experiments';
-      grid.append(archive);
-    }
     const preview=button.querySelector('img');
     if(preview && project.image && project.thumbnail!==project.image){
       preview.addEventListener('error',()=>{preview.src=project.image;},{once:true});
@@ -439,9 +431,7 @@
   function placeAfterRow(sourceCard) {
     const index = cards.indexOf(sourceCard);
     const columns = columnCount();
-    const start=index<firstArchive?0:firstArchive;
-    const end=index<firstArchive?firstArchive:cards.length;
-    const rowEndIndex=Math.min(end,start+Math.ceil((index-start+1)/columns)*columns)-1;
+    const rowEndIndex=Math.min(cards.length,Math.ceil((index+1)/columns)*columns)-1;
     if(cards[rowEndIndex].nextElementSibling!==inlineDetail) cards[rowEndIndex].after(inlineDetail);
     const gridRect = grid.getBoundingClientRect();
     const cardRect = sourceCard.getBoundingClientRect();
@@ -521,11 +511,11 @@
     gallery.classList.toggle('is-contain-strip', project.title === '重慶森林 · Chungking Express');
     gallery.hidden = project.gallery.length === 0;
     if (project.gallery.length) initGalleryControls();
-    category.textContent = `${project.slug==='ambassador'?'BRAND CAMPAIGN':project.category}${project.year ? ` · ${project.year}` : ''}`;
-    const bilingualTitle = project.title.match(/^([\u3400-\u9fff]+)\s·\s(.+)$/);
-    title.innerHTML = bilingualTitle
-      ? `<span class="project-title-bilingual"><span class="project-title-cjk">${bilingualTitle[1]}</span><span class="project-title-divider">·</span><span class="project-title-latin">${bilingualTitle[2]}</span></span>`
-      : project.title;
+    category.textContent = `${project.discipline} · ${project.year}`;
+    title.textContent=project.heading;
+    if(project.discipline==='Event Identity'){
+      category.textContent+=project.slug==='ny'?' · CLO':' · Marvelous Designer';
+    }
     subtitle.textContent = project.subtitle;
     description.textContent = project.description;
     description.hidden=Boolean(study) || ['incheon','sohn','zoo','chungking'].includes(project.slug);
@@ -534,7 +524,6 @@
     brief.querySelector('.work-summary').textContent=project.role;
     brief.querySelector('.work-outcome').textContent=project.outcome;
     window.portfolioI18n?.apply(brief);
-    if(project.slug==='incheon') title.textContent='Incheon International Airport · 일월오봉도';
     const externalUrl = project.instagram || project.external;
     projectLink.hidden = !externalUrl;
     projectLink.href = externalUrl || '#';

@@ -2044,7 +2044,7 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
 .project-dialog-gallery.is-contain-strip img{width:auto;height:100%;max-width:none;object-fit:contain}
 .project-dialog-copy{padding:25px 28px 29px}
 .project-dialog-category{margin:0 0 20px;color:var(--accent);font-size:10px;letter-spacing:.12em;opacity:1}
-.project-dialog-title{margin:0;font-size:clamp(27px,4vw,42px);line-height:.98;font-weight:500;letter-spacing:-.035em}
+.project-dialog-title{text-transform:none;margin:0;font-size:clamp(27px,4vw,42px);line-height:.98;font-weight:500;letter-spacing:-.035em}
 .project-title-bilingual{display:inline-flex;align-items:baseline;gap:.19em;font-family:'SUIT Variable','SUIT',sans-serif;letter-spacing:-.035em}
 .project-title-cjk{font-size:1em;line-height:1}
 .project-title-divider{font-size:.72em;opacity:.48}
@@ -2573,20 +2573,16 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
 }
 
 /* Navigation, work index and case summaries */
-.entry-hint,.skip-intro{position:absolute;color:white;font-size:12px;letter-spacing:.08em;text-shadow:0 1px 6px #000}
-.entry-hint{bottom:12%;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;text-transform:uppercase}
+.skip-intro{position:absolute;color:white;font-size:12px;letter-spacing:.08em;text-shadow:0 1px 6px #000}
 .skip-intro{z-index:8;right:clamp(12px,3vw,48px);top:22px;padding:10px 14px;border-radius:40px;background:#111a}
-.entry-hint span+span,html[lang=ko] .skip-intro [lang=en],html[lang=en] .skip-intro [lang=ko],.entering-work .entry-hint,.entering-work .skip-intro{display:none}
-@media(pointer:coarse){.entry-hint span:first-child{display:none}.entry-hint span+span{display:inline}}
+html[lang=ko] .skip-intro [lang=en],html[lang=en] .skip-intro [lang=ko],.entering-work .skip-intro{display:none}
 @media(max-width:540px){.skip-intro{top:17px;right:6px;font-size:11px;letter-spacing:0;padding:12px 8px}}
-.archive-heading{grid-column:1/-1;display:flex;align-items:center;gap:18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:24px 0 -14px}
-.archive-heading::after{content:"";height:1px;flex:1;background:#ffffff38}
 .selected-work-card{position:relative;align-self:start}
 .work-label{display:grid;gap:4px;margin-top:12px}
 .work-label strong{font-size:15px;line-height:1.2;font-weight:500}
 .work-label small{color:#bbb;font-size:12px}
 @media(hover:hover) and (pointer:fine) and (min-width:701px){
-  .work-label{position:absolute;inset:auto 0 0;padding:38px 14px 15px;background:linear-gradient(transparent,#050505ed 41%,#050505 100%);opacity:0;transition:opacity .22s}
+  .work-label{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,#0004 46%,#0009);text-shadow:0 1px 4px #000,0 0 12px #0009;opacity:0;transition:opacity .22s}
   .selected-work-card:is(:hover,:focus-visible,[aria-expanded=true]) .work-label{opacity:1}
 }
 .project-inline-detail{scroll-margin-top:112px}
@@ -2596,7 +2592,6 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
 #workBrief p,.process-notes p{font-size:14px;line-height:1.6;margin:6px 0 0;color:#ddd;word-break:keep-all}
 .process-notes{grid-column:1/-1;padding-top:26px;border-top:1px solid #ffffff26}
 .process-notes a{text-transform:uppercase}
-.about-greeting~.page-desc+.page-desc{margin-top:8px}
 .resume-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .resume-links a{font-size:13px;padding:10px 17px;border-radius:30px;border:1px solid #ffffff55;color:#eee}
 .resume-links a:hover{background:#fff;color:#111}
@@ -2605,6 +2600,20 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
   #workBrief,.process-notes{grid-template-columns:1fr;gap:16px}
   .project-inline-detail{scroll-margin-top:132px}
 }
-.entry-hint i{font-style:normal}
-html[lang=ko] .entry-hint [lang=en],html[lang=en] .entry-hint [lang=ko]{display:none}
 @media(max-width:360px){.skip-intro{font-size:10px;padding-inline:4px;right:3px}}
+
+.channel-note h2{color:var(--accent)}
+html[lang=ko] .resume-links a[lang=en],html[lang=en] .resume-links a[lang=ko]{display:none}
+@media(hover:hover) and (pointer:fine){
+  .cursor-dot.near-cassette{opacity:1;background:rgba(242,27,25,.52);border:1px solid #ff514999;width:36px;height:36px}
+  .cursor-dot.near-cassette::before,.cursor-dot.near-cassette::after{
+    content:"";position:absolute;inset:-1px;border:1px solid #ff362f;border-radius:50%;
+    animation:entry-wave 1.65s cubic-bezier(.16,.6,.4,1) infinite;
+  }
+  .cursor-dot.near-cassette::after{animation-delay:-.825s}
+  .work-label small{color:#eee}
+}
+@keyframes entry-wave{from{transform:scale(.8);opacity:.9}to{transform:scale(2.65);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .cursor-dot.near-cassette::before,.cursor-dot.near-cassette::after{animation:none}
+}
