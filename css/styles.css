@@ -2534,7 +2534,7 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
   .project-video-hero-copy h1>br{display:none}
 }
 @media(prefers-reduced-motion:no-preference){
-  body.entering-work{animation:cassette-out var(--entry-time) linear forwards}
+  body.entering-work{background:#050505;animation:cassette-out var(--entry-time) linear forwards}
   html.from-cassette :is(.subnav,.project-video-hero-copy,.gf-name){animation:work-focus .95s ease-out backwards}
 }
 @keyframes cassette-out{
@@ -2550,11 +2550,19 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
 
 .about-greeting{display:flex;align-items:center;gap:clamp(12px,1.5vw,22px);margin-bottom:22px}
 .about-classic-hero-copy .about-greeting .page-title{margin:0;min-width:0}
-.about-portrait{flex:none;width:clamp(54px,6vw,80px);aspect-ratio:1;position:relative;perspective:480px}
+.about-portrait{flex:none;width:clamp(81px,9vw,120px);aspect-ratio:1;position:relative;perspective:480px}
 .about-portrait img{display:block;width:100%;height:100%;object-fit:cover}
 .about-portrait img{clip-path:circle(32% at 54% 34%);transform:scale(1.56) translate(-4%,16%)}
 @media(prefers-reduced-motion:no-preference){
-  .about-portrait img{transform:perspective(460px) rotateY(var(--portrait-angle,0deg)) scale(1.56) translate(-4%,16%);opacity:var(--portrait-opacity,1)}
+  .about-portrait.is-waiting{opacity:0}
+  .about-portrait.is-shown{animation:portrait-pop .82s .08s both}
+}
+@keyframes portrait-pop{
+  0%{opacity:0;transform:perspective(500px) translateY(62%) rotateY(-110deg) rotateZ(-16deg) scale(.56)}
+  48%{opacity:1;transform:perspective(500px) translateY(-15%) rotateY(15deg) rotateZ(4deg) scale(1.06)}
+  70%{transform:perspective(500px) translateY(5%) rotateY(-5deg) rotateZ(-2deg) scale(.98)}
+  86%{transform:perspective(500px) translateY(-2%) rotateY(2deg) scale(1.01)}
+  100%{opacity:1;transform:perspective(500px) translateY(0) rotateY(0) scale(1)}
 }
 @media(max-width:540px){
   .about-classic-hero-copy .about-greeting .page-title{font-size:clamp(23px,6.8vw,33px);text-wrap:balance}

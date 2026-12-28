@@ -65,14 +65,17 @@
   function draw(now) {
     frame = 0;
     const h = innerHeight;
-    const portrait = document.querySelector('.about-portrait');
-    if (portrait && !motion.matches) {
-      const progress = clamp((h - portrait.getBoundingClientRect().top) / (h * .32));
-      portrait.style.setProperty('--portrait-angle', (-88 * (1-progress)**2) + 'deg');
-      portrait.style.setProperty('--portrait-opacity', Math.min(1,progress*2));
-    }
     const boxes = Array.from(groups, ([el, group]) => [el, group, el.getBoundingClientRect()]);
     for (const [el, {letters, hero, last}, box] of boxes) {
+      if (el.matches('.about-greeting .page-title') && !motion.matches) {
+        const portrait = el.previousElementSibling;
+        // Match the end of the heading's letter reveal. Re-arm below the viewport.
+        if (box.top >= h || !portrait.classList.contains('is-shown')) {
+          const ready = box.top <= h * .72;
+          portrait.classList.toggle('is-waiting', !ready);
+          portrait.classList.toggle('is-shown', ready);
+        }
+      }
       if (!box.height || box.bottom < 0 || box.top > h) continue;
       const entry = hero ? (el.tagName === 'P' ? clamp((now - start - 1080)/800) : 1)
         : clamp((h * .97 - box.top) / (h * .25));
