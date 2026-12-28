@@ -67,3 +67,23 @@ html body .project-title-bilingual {flex-wrap:wrap;}
   .portfolio-page .subnav-home {margin-top:3px;}
   .portfolio-page .portfolio-section-anchor {scroll-margin-top:112px;}
 }
+
+/* Balance short descriptions; longer copy keeps a natural reading width. */
+body :where(.page-desc,.job-item-desc,.work-summary,.work-outcome,.process-notes p,
+  .project-dialog-description,.project-dialog-subtitle,.proj-item-desc,.channel-note p,
+  .extra-card p,.about-card-education p,.about-contact-intro p,.case-study p,
+  .cs-student-grid figcaption span,.connect-feature-copy p,.emblem-section-heading p,
+  .tokyo-copy,.project-video-hero-copy > p,.about-feature-intro p){
+  word-break:normal;
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+html[lang=ko] body :is(.is-korean-copy,.case-study p,.job-item-desc){word-break:keep-all}
+body :is(.page-desc,.work-summary,.work-outcome,.project-dialog-subtitle,
+  .cs-note,.cs-caption,.cs-flow p,.cs-round p,.cs-quote-list p,
+  .emblem-section-heading p,.project-video-hero-copy > p){text-wrap:balance}
+.career-specialties + .page-desc{max-width:720px}
+@media(min-width:1100px){
+  html[lang=ko] .about-classic-hero-copy .page-desc,
+  .tokyo-case .cs-note{white-space:pre-line;text-wrap:balance}
+}

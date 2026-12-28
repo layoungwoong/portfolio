@@ -48,7 +48,7 @@
     let record = originals.get(node);
     // A renderer may reuse a node for a different project or playback state.
     if (!record || current !== record.output) record = {source: current};
-    record.output = translated(record.source);
+    record.output = translated(record.source).replace(/CLO Virtual Fashion/g, 'CLO\u00a0Virtual\u00a0Fashion');
     // Explanatory Korean titles omit full stops; the About greeting keeps its punctuation.
     if (language === 'ko' && block.matches('.cs-heading h3, .emblem-section-heading h3, .cs-collection-summary h4')) {
       record.output = record.output.replace(/[.。]/g, '');
