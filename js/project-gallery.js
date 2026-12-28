@@ -191,7 +191,6 @@
   ];
 
   projects.unshift(projects.splice(2, 1)[0]);
-  projects[0].heroImage = 'images/thumbnails/clo-student-ambassador-new.png';
   projects[0].subtitle = 'One concept, two visual languages for a student ambassador program.';
   projects[1].subtitle = 'A 3D garment translated into a key visual, hero film, and event environment.';
   projects[2].subtitle = 'Defining the creative direction and bringing it to life through visuals and merchandise.';

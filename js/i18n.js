@@ -17,7 +17,7 @@
   // These selectors also cover asynchronously fetched and rendered project copy.
   const copySelector = [
     '.page-desc', '.job-item-desc', '.project-dialog-description',
-    '.project-dialog-subtitle', '.proj-item-desc', '.afterwork-intro',
+    '.project-dialog-subtitle', '.proj-item-desc', '.channel-note p', '.channel-note small',
     '.extra-card p', '.about-card-education p', '.about-contact-intro p',
     '.cs-note', '.cs-caption', '.cs-flow p', '.cs-round p',
     '.cs-student-grid figcaption span', '.cs-collection-summary p',
@@ -85,6 +85,7 @@
       url.searchParams.set('lang', language);
       history.replaceState(history.state, '', url);
     }
+    window.dispatchEvent(new Event("portfolio:beforelanguagechange"));
     apply(document.body);
     document.querySelectorAll('[data-language]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.language === language));

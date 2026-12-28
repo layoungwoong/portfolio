@@ -31,11 +31,13 @@
 <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=career-copy-67">
-<link rel="stylesheet" href="css/i18n.css?v=4">
+<link rel="stylesheet" href="css/styles.css?v=hero-90">
+<link rel="stylesheet" href="css/i18n.css?v=toggle-90">
 <link rel="stylesheet" href="css/tokyo.css?v=5">
-<script src="js/translations-ko.js?v=10" defer></script>
-<script src="js/i18n.js?v=7" defer></script>
+<script src="js/translations-ko.js?v=11" defer></script>
+<script src="js/i18n.js?v=9" defer></script>
+<script src="js/hero-depth.js?v=90" defer></script>
+<script src="js/scroll-focus.js?v=82" defer></script>
 </head>
 <body class="portfolio-page">
 
@@ -92,7 +94,6 @@
       </div>
       <div class="language-switch" role="group" aria-label="Language / 언어" data-no-translate>
       <button type="button" data-language="en" lang="en" aria-label="English version" aria-pressed="true">EN</button>
-      <span aria-hidden="true">/</span>
       <button type="button" data-language="ko" lang="ko" aria-label="한국어 버전" aria-pressed="false">한국어</button>
     </div>
       <div class="subnav-pills">
@@ -105,14 +106,12 @@
 
   <div class="portfolio-section-anchor" id="project">
   <section class="project-video-hero" aria-label="Selected work introduction">
-    <video autoplay muted loop playsinline webkit-playsinline preload="auto" poster="images/hero/project-hero-poster.jpg">
-      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_171521_25968ba2-b594-4b32-aab7-f6b69398a6fa.mp4" type="video/mp4">
-    </video>
-    <div class="project-video-hero-shade"></div>
-    <div class="project-video-hero-copy">
-      <h1 data-no-translate aria-label="Let's make something Real."><span class="type-line" data-text="Let's"></span><span class="type-line" data-text="make something"></span><span class="type-line" data-text="Real."></span></h1>
-      <p>Click a project to explore more of my work.</p>
+    <div class="project-video-hero-copy wrap">
+      <h1 lang="en" data-no-translate aria-label="Brand Content Designer"><span>Brand</span> <span>Content</span><br><span>Designer</span></h1>
+      <p>Event visuals, 3D media art, and social content, planned and produced end to end.</p>
     </div>
+    <div class="depth-window" aria-hidden="true" data-no-translate></div>
+    <div class="work-rule wrap" data-no-translate><span>Selected work</span><a href="#selectedWorkGrid" aria-label="Scroll to projects">Projects ↓</a></div>
   </section>
 
   <section class="selected-work-grid wrap" id="selectedWorkGrid" aria-label="Selected projects"></section>
@@ -494,61 +493,8 @@
 <script src="js/audio-player.js"></script>
 <script src="js/project-case-studies.js?v=6"></script>
 <script src="js/project-tokyo.js?v=5"></script>
-<script src="js/project-gallery.js?v=tokyo-3"></script>
+<script src="js/project-gallery.js?v=student-85"></script>
 <script>
-  (function(){
-    const heroVideo = document.querySelector('.project-video-hero video');
-    if(!heroVideo) return;
-    heroVideo.muted = true;
-    heroVideo.defaultMuted = true;
-    heroVideo.playsInline = true;
-    const startHeroVideo = ()=>heroVideo.play().catch(()=>{});
-    heroVideo.addEventListener('loadeddata', startHeroVideo, {once:true});
-    document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) startHeroVideo(); });
-    window.addEventListener('pageshow', startHeroVideo);
-    startHeroVideo();
-  })();
-
-  (function(){
-    const lines = Array.from(document.querySelectorAll('.project-video-hero .type-line'));
-    if(!lines.length) return;
-    const heading = lines[0].parentElement;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let generation = 0;
-    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-    async function render(){
-      const run = ++generation;
-      const copy = ["Let's", 'make something', 'Real.'];
-      heading.setAttribute('aria-label', "Let's make something Real.");
-      lines.forEach((line,index) => {
-        line.dataset.text = copy[index];
-        line.textContent = '';
-        line.classList.remove('is-typing','is-complete');
-      });
-      if(reducedMotion){
-        lines.forEach((line,index) => line.textContent = copy[index]);
-        lines[lines.length - 1].classList.add('is-complete');
-        return;
-      }
-      if(document.fonts?.ready) await Promise.race([document.fonts.ready, wait(1200)]);
-      await wait(360);
-      for(let index = 0; index < lines.length; index++){
-        if(run !== generation) return;
-        const line = lines[index];
-        line.classList.add('is-typing');
-        for(const character of copy[index]){
-          if(run !== generation) return;
-          line.textContent += character;
-          await wait(character === ' ' ? 92 : 68 + Math.random()*55);
-        }
-        line.classList.remove('is-typing');
-        await wait(190);
-      }
-      if(run === generation) lines[lines.length - 1].classList.add('is-complete');
-    }
-    render();
-  })();
-
   // category covers open the existing project content as a full-screen detail layer
   (function(){
     const layer = document.querySelector('.project-detail-layer');
@@ -674,8 +620,7 @@
       const revealSelector = [
         '.page-hero .page-title', '.page-hero .page-desc', '.about-highlights',
         '.timeline .job', '.extra-card', '.section-head', '.journey-step',
-        '.skill-col', '.afterwork-intro', '.afterwork-link', '.about-stats .item',
-        '.afterwork-card', '.edu-card'
+        '.skill-col', '.channel-note', '.edu-card'
       ].join(',');
       target.querySelectorAll(revealSelector).forEach((el,index)=>{
         el.classList.add('reveal');
@@ -712,27 +657,15 @@
       render();
     }
 
-    window.initScrollReveal?.(document.querySelector('#about .about-legacy-content #awCarousel'));
-
     const cta = document.querySelector('#about .about-classic-cta');
     if(cta && !cta.dataset.revealInit){
       cta.dataset.revealInit = '1';
-    }
-    const workCarousel = document.querySelector('#about #awCarousel');
-    if(workCarousel && !workCarousel.dataset.sliderReady){
-      workCarousel.dataset.sliderReady = '1';
-      const cards = [...workCarousel.children];
-      let active = 0;
-      const render = ()=>cards.forEach((card,index)=>card.classList.toggle('is-active',index === active));
-      document.querySelector('#about #awPrev')?.addEventListener('click',()=>{ active = (active - 1 + cards.length) % cards.length; render(); });
-      document.querySelector('#about #awNext')?.addEventListener('click',()=>{ active = (active + 1) % cards.length; render(); });
-      render();
     }
   }
 
   Promise.all([
     loadUnifiedSection('career.html?v=career-dates-70', 'career'),
-    loadUnifiedSection('about.html?v=journey-spacing-65', 'about')
+    loadUnifiedSection('about.html?v=toolset-89', 'about')
   ]).then(()=>{
     initAboutSection();
     const contactSection = document.querySelector('#about .about-contact-section');

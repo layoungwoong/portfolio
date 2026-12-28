@@ -99,10 +99,10 @@
 
   async function initWebGLModel(){
     try {
-      const THREE = await import('three');
-      const {GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js');
-      const {DRACOLoader} = await import('three/addons/loaders/DRACOLoader.js');
-
+      const [THREE, {GLTFLoader}, {DRACOLoader}] = await Promise.all([
+        import('three'), import('three/addons/loaders/GLTFLoader.js'),
+        import('three/addons/loaders/DRACOLoader.js')
+      ]);
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(32, 1, .01, 100);
       camera.position.set(0, 0, 5.4);
@@ -130,7 +130,8 @@
       const gltfLoader = new GLTFLoader();
       gltfLoader.setDRACOLoader(dracoLoader);
       const gltf = await new Promise((resolve, reject)=>{
-        gltfLoader.load('assets/WM2.glb', resolve, undefined, reject);
+        const model = matchMedia('(max-width: 768px), (pointer: coarse)').matches ? 'WM2-mobile.glb' : 'WM2.glb';
+        gltfLoader.load('assets/' + model, resolve, undefined, reject);
       });
 
       const bodyMaterials = new Set([
@@ -243,10 +244,13 @@
       resize();
       clock = new THREE.Clock();
       modelReady = true;
-      stage.classList.add('has-webgl-model');
+      renderer.render(scene, camera);
+      requestAnimationFrame(() => stage.classList.add('has-webgl-model'));
     } catch(error) {
       viewer.replaceChildren();
-      console.warn('WM2 GLB could not be loaded; using the CSS cassette fallback.', error);
+      const loader = document.querySelector('.tape-loader');
+      loader.textContent = 'ENTER →';
+      console.warn('WM2 GLB could not be loaded; showing the entry link.', error);
     }
   }
 
@@ -275,4 +279,34 @@
 
   initWebGLModel();
   render();
+})();
+
+// Follow the pointer across the full wordmark, including outside the cassette link.
+(() => {
+  const image = document.querySelector('.hero-wordmark');
+  if (!image) return;
+  const frame = image.parentElement;
+  const enabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  let pending, x, y;
+  function clearLens() {
+    cancelAnimationFrame(pending);
+    pending = 0;
+    frame.style.removeProperty('--lens-x');
+    frame.style.removeProperty('--lens-y');
+  }
+  window.addEventListener('pointermove', event => {
+    if (!enabled.matches || event.pointerType === 'touch') return;
+    x = event.clientX;
+    y = event.clientY;
+    if (pending) return;
+    pending = requestAnimationFrame(() => {
+      pending = 0;
+      const rect = image.getBoundingClientRect();
+      frame.style.setProperty('--lens-x', (x - rect.left) + 'px');
+      frame.style.setProperty('--lens-y', (y - rect.top) + 'px');
+    });
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', clearLens);
+  window.addEventListener('blur', clearLens);
+  enabled.addEventListener('change', clearLens);
 })();
