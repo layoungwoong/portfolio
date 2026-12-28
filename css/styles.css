@@ -1232,7 +1232,7 @@ html.has-custom-cursor .photo-gallery-lightbox,html.has-custom-cursor .photo-gal
 .job-period, .job-loc{ font-family:'SUIT', sans-serif; font-size:12.5px; color:var(--text-faint); }
 .job-role{ font-size:15px; color:var(--text-muted); margin-top:14px; }
 .job-list{ list-style:none; }
-.job>.job-list{padding-top:39px}
+.job>.job-list,.job>.job-details{padding-top:39px}
 .job-list > li{ margin-bottom:22px; }
 .job-list > li:last-child{ margin-bottom:0; }
 .freelance-job .job-list{display:block}
@@ -2332,7 +2332,7 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
   .emblem-product-heading h4{min-width:0;font-size:24px;white-space:nowrap}
   .emblem-product-heading small{white-space:nowrap;text-align:right}
   .emblem-material-grid,.emblem-material-grid.is-four,.emblem-process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .job>.job-list{padding-top:0}
+  .job>.job-list,.job>.job-details{padding-top:0}
   .portfolio-page .unified-section{min-height:0;padding-bottom:36px}
   .portfolio-page .unified-section+.unified-section{padding-top:36px}
   .portfolio-page #about .about-three-grid{padding-bottom:44px}
@@ -2646,3 +2646,6 @@ html[lang=ko] .resume-links a[lang=en],html[lang=en] .resume-links a[lang=ko]{di
 .cs-access-layout .cs-photo-stack figure img{aspect-ratio:auto}
 .cs-access-layout .cs-photo-stack figcaption{padding:7px 0 12px;color:#ccc;font-size:12px;word-break:keep-all}
 @media(max-width:700px){.cs-access-layout .cs-photo-stack{grid-template-columns:1fr}}
+.job-details{min-width:0}
+.job-overview{max-width:640px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.job-overview .job-item-title{font-size:18px;line-height:1.35;text-wrap:balance;margin-bottom:10px}
