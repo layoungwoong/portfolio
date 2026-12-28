@@ -218,7 +218,7 @@
     },
     "CLO Summit NY": {
       "slug": "ny",
-      "heading": "NewYork Summit",
+      "heading": "New York Summit",
       "discipline": "Event Identity",
       "role": "I made the main 3D garment, rendered it for the key visual and produced the hero film independently.",
       "outcome": "The film opened the summit and played between sessions."

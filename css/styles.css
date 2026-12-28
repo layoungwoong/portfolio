@@ -2477,7 +2477,30 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
   position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;
   mix-blend-mode:overlay;color:white;transition:opacity .25s ease;
 }
-.tape-loader img{width:clamp(44px,5vw,64px);height:auto}
+/* The T–F gap spans 47.2–59% of the wordmark artwork. */
+.tape-loader:has(img){
+  left:calc(50% + min(2.914vw,49.6px));top:50%;right:auto;bottom:auto;
+  transform:translate(-50%,-50%) translateY(clamp(-11.4px,-.75vw,-5.4px));
+  font-size:min(1.7vw,13px);
+}
+.tape-loader img{width:min(8vw,64px);height:auto}
+.tap-cue{display:none}
+@media (hover:none) and (pointer:coarse){
+  .cassette-stage.has-webgl-model:not(.is-entering) .tap-cue{
+    position:absolute;z-index:4;left:50%;top:45%;transform:translate(-50%,-50%);
+    display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+    background:rgba(217,12,8,.69);color:white;pointer-events:none;
+    border:1px solid #ffffff70;animation:tap-appear .35s .45s both;
+  }
+  .tap-cue::before{
+    content:"";position:absolute;inset:0;border:1.5px solid #ff3025;border-radius:50%;
+    animation:entry-wave 1.9s .6s infinite;
+  }
+}
+@keyframes tap-appear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .tap-cue,.tap-cue::before{animation:none!important}
+}
 .has-webgl-model + .tape-loader{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 @media(prefers-reduced-motion:reduce){
   .tape-loader img{display:none}
