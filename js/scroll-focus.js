@@ -65,6 +65,12 @@
   function draw(now) {
     frame = 0;
     const h = innerHeight;
+    const portrait = document.querySelector('.about-portrait');
+    if (portrait && !motion.matches) {
+      const progress = clamp((h - portrait.getBoundingClientRect().top) / (h * .32));
+      portrait.style.setProperty('--portrait-angle', (-88 * (1-progress)**2) + 'deg');
+      portrait.style.setProperty('--portrait-opacity', Math.min(1,progress*2));
+    }
     const boxes = Array.from(groups, ([el, group]) => [el, group, el.getBoundingClientRect()]);
     for (const [el, {letters, hero, last}, box] of boxes) {
       if (!box.height || box.bottom < 0 || box.top > h) continue;

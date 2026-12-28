@@ -1088,8 +1088,9 @@ html.has-custom-cursor, html.has-custom-cursor *{ cursor:none !important; }
 .portfolio-page #career .page-hero-outer,.portfolio-page #career .page-section,.portfolio-page #career .job{border-top:0!important;border-bottom:0!important}
 .portfolio-page #about .compact-page-hero,.portfolio-page #career .compact-page-hero{padding-top:38px}
 .channel-note{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:24px;margin-top:18px;padding-top:28px;border-top:1px solid #ffffff30;font-size:14px;line-height:1.6}
-.channel-note h2{font-size:18px;margin:0 0 8px}
-.channel-note h2 a{color:var(--accent);margin-left:12px;font-size:14px}
+.channel-note h2{display:flex;align-items:center;gap:5px;font-size:18px;margin:0 0 8px}
+.channel-note h2 a{display:grid;place-items:center;width:42px;height:40px;border-radius:6px}
+.channel-note h2 a:is(:hover,:focus-visible){background:#ffffff15}
 .channel-note small{display:block;color:#bbb;font-size:13px}
 .channel-note small:last-child{color:#999;font-size:12px}
 .channel-videos a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff24;word-break:keep-all}
@@ -2545,4 +2546,16 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
 @keyframes work-focus{
   from{filter:blur(15px) brightness(0)}
   to{filter:none}
+}
+
+.about-greeting{display:flex;align-items:center;gap:clamp(12px,1.5vw,22px);margin-bottom:22px}
+.about-classic-hero-copy .about-greeting .page-title{margin:0;min-width:0}
+.about-portrait{flex:none;width:clamp(54px,6vw,80px);aspect-ratio:1;position:relative;perspective:480px}
+.about-portrait img{display:block;width:100%;height:100%;object-fit:cover}
+.about-portrait img{clip-path:circle(32% at 54% 34%);transform:scale(1.56) translate(-4%,16%)}
+@media(prefers-reduced-motion:no-preference){
+  .about-portrait img{transform:perspective(460px) rotateY(var(--portrait-angle,0deg)) scale(1.56) translate(-4%,16%);opacity:var(--portrait-opacity,1)}
+}
+@media(max-width:540px){
+  .about-classic-hero-copy .about-greeting .page-title{font-size:clamp(23px,6.8vw,33px);text-wrap:balance}
 }

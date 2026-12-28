@@ -58,6 +58,14 @@
         void main(){
           vec4 base=texture2D(source,coord);
           if(base.a<.001){gl_FragColor=vec4(0.);return;}
+          // Only EARPHONE and LINES retain chroma in the scene pass.
+          if(base.r>base.g+.002){
+            gl_FragColor=vec4(base.rgb/base.a,base.a);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+            gl_FragColor.rgb*=base.a;
+            return;
+          }
           float light=filmLuma(base.rgb/base.a);
           float glow=0.;
           for(int i=0;i<8;i++){
@@ -101,6 +109,12 @@
     };
   }
   let transitioning = false;
+  let navigating = false;
+  function enterPortfolio(){
+    if(navigating) return;
+    navigating=true;
+    location.href=stage.href;
+  }
   let mixer = null;
   let tiltGroup = null;
   let clock = null;
@@ -148,7 +162,7 @@
     if(transitioning){
       playhead = Math.min(TIME.clickEnd, playhead + delta);
       if(playhead >= TIME.clickEnd){
-        location.href = stage.href;
+        enterPortfolio();
         return;
       }
     } else {
@@ -276,6 +290,12 @@
             material.metalness = 0;
             material.roughness = .45;
           }
+          if(name !== 'MATERIAL.003'){
+            material.onBeforeCompile = shader => {
+              shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>',
+                '#include <opaque_fragment>\n gl_FragColor.rgb = vec3(dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722)));');
+            };
+          }
           material.needsUpdate = true;
         });
       });
@@ -354,7 +374,7 @@
     }
 
     if(!modelReady){
-      window.setTimeout(()=>location.href = stage.href, 900);
+      window.setTimeout(enterPortfolio, 900);
     }
   });
 
@@ -362,6 +382,7 @@
     if(!event.persisted) return;
     document.body.classList.remove('entering-work');
     stage.classList.remove('is-entering');
+    navigating=false;
     transitioning=false;
     playhead=targetPlayhead=TIME.hoverStart;
   });
