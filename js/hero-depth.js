@@ -240,7 +240,8 @@
     ctx.textBaseline='middle';
     const layout=[];
     const words=title.getAttribute('aria-label').split(' ');
-    const lines=[words.slice(0,-1).join(' '),words.at(-1)];
+    const mobile=matchMedia("(max-width:700px)").matches;
+    const lines=mobile?words:[words.slice(0,-1).join(' '),words.at(-1)];
     const unit=Math.min(w/h,1);
     let i=0;
     for(const [row,word] of lines.entries()){
@@ -250,8 +251,8 @@
         if(ch!==' '){
           ctx.fillText(ch,(i%5+.5)*256,(Math.floor(i/5)+.46)*256);
           const z=.09+.29*(.5+.5*Math.sin(i*8.13+1.1));
-          const spacing=unit*(1-z)/1275;
-          layout.push((x+advance[index]/2)*spacing,(row-.5)*202*spacing,z,256*spacing);
+          const spacing=unit*(1-z)/(mobile?840:1275);
+          layout.push((x+advance[index]/2)*spacing,(row-(lines.length-1)/2)*202*spacing,z,256*spacing);
           i++;
         }
         x+=advance[index];

@@ -36,7 +36,7 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const dimensions = new THREE.Vector2();
     const uniforms = {
-      source:{value:target.texture}, texel:{value:new THREE.Vector2()}, tick:{value:0}
+      source:{value:target.texture}, texel:{value:new THREE.Vector2()}, tick:{value:0}, fringe:{value:0}
     };
     const material = new THREE.ShaderMaterial({
       uniforms, depthTest:false, depthWrite:false, blending:THREE.NoBlending,
@@ -47,7 +47,7 @@
       fragmentShader:`
         uniform sampler2D source;
         uniform vec2 texel;
-        uniform float tick;
+        uniform float tick, fringe;
         varying vec2 coord;
         float filmLuma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
         float noiseAt(vec2 p){
@@ -73,7 +73,14 @@
           vec2 px=gl_FragCoord.xy+tick*vec2(17.,43.);
           float grain=noiseAt(px)+noiseAt(px*.57+57.)-1.;
           gray+=grain*(.045+.15*gray*(1.-gray)*4.);
-          gl_FragColor=vec4(vec3(clamp(gray,0.,1.)*base.a),base.a);
+          vec3 rgb=vec3(gray);
+          if(fringe>0.){
+            vec2 shift=(coord-.5)*texel*36.*fringe;
+            float red=filmLuma(texture2D(source,coord+shift).rgb);
+            float blue=filmLuma(texture2D(source,coord-shift).rgb);
+            rgb+=vec3(1.,0.,-1.)*clamp(red-blue,-.22,.22)*fringe;
+          }
+          gl_FragColor=vec4(clamp(rgb,0.,1.)*base.a,base.a);
         }
       `
     });
@@ -84,6 +91,8 @@
       renderer.getDrawingBufferSize(dimensions);
       target.setSize(dimensions.x,dimensions.y);
       uniforms.texel.value.setScalar(renderer.getPixelRatio()).divide(dimensions);
+      uniforms.fringe.value=transitioning && !reduced.matches
+        ? Math.sin(Math.PI*Math.max(0,Math.min(1,(playhead-TIME.clickStart-.51)/.62))) : 0;
       uniforms.tick.value=reduced.matches ? 0 : Math.floor(performance.now()*.016)%1024;
       renderer.setRenderTarget(target);
       renderer.render(scene,camera);
@@ -329,6 +338,10 @@
     if(transitioning) return;
     transitioning = true;
     stage.classList.add('is-entering');
+    const duration=modelReady ? TIME.clickEnd-TIME.clickStart : .9;
+    document.body.style.setProperty('--entry-time',duration+'s');
+    document.body.classList.add('entering-work');
+    sessionStorage.setItem('portfolio:entry','1');
     window.dispatchEvent(new CustomEvent('grainient-enter'));
     targetTiltX = 0;
     targetTiltY = 0;
@@ -345,6 +358,13 @@
     }
   });
 
+  window.addEventListener('pageshow',event=>{
+    if(!event.persisted) return;
+    document.body.classList.remove('entering-work');
+    stage.classList.remove('is-entering');
+    transitioning=false;
+    playhead=targetPlayhead=TIME.hoverStart;
+  });
   initWebGLModel();
   render();
 })();

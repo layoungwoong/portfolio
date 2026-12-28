@@ -2526,3 +2526,23 @@ html.has-custom-cursor .project-glass-dialog *{cursor:auto!important}
   .project-video-hero{animation:hero-lift 2.35s .25s cubic-bezier(.76,0,.24,1) backwards}
 }
 @keyframes hero-lift{from{translate:0 min(8svh,76px)}to{translate:0 0}}
+
+@media(max-width:700px){
+  .project-video-hero h1{font-size:min(19vw,16svh);line-height:.94}
+  .project-video-hero-copy h1>span{display:block;width:max-content;margin-inline:auto}
+  .project-video-hero-copy h1>br{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  body.entering-work{animation:cassette-out var(--entry-time) linear forwards}
+  html.from-cassette :is(.subnav,.project-video-hero-copy,.gf-name){animation:work-focus .95s ease-out backwards}
+}
+@keyframes cassette-out{
+  0%,48%{filter:none;transform:scale(1)}
+  70%{filter:blur(4px) brightness(.96);transform:scale(1.017)}
+  88%{filter:blur(20px) brightness(.6);transform:scale(1.044)}
+  97%,100%{filter:blur(24px) brightness(0);transform:scale(1.05)}
+}
+@keyframes work-focus{
+  from{filter:blur(15px) brightness(0)}
+  to{filter:none}
+}
