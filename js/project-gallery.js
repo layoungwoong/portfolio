@@ -443,31 +443,33 @@
   function setupAquarium(map) {
     const markers = map.querySelector('.ck-markers');
     const toggle = map.querySelector('.ck-toggle');
-    function showMarkers(show) {
-      markers.hidden = !show;
-      toggle.setAttribute('aria-pressed', String(show));
-    }
+    const stage = map.querySelector('.ck-stage');
+    const story = map.querySelector('.ck-story');
     function highlight(index) {
-      map.querySelectorAll('[data-object]').forEach(button =>
-        button.setAttribute('aria-pressed',String(Number(button.dataset.object) === index)));
-      map.querySelectorAll('svg g').forEach((line,i)=>line.classList.toggle('active',i===index));
-      map.querySelectorAll('.ck-story > div').forEach((story,i)=>story.hidden=i!==index);
+      markers.querySelectorAll('button').forEach((button,i) =>
+        button.setAttribute('aria-expanded',String(i === index)));
+      markers.querySelectorAll('svg g').forEach((line,i)=>line.classList.toggle('active',i===index));
+      story.querySelectorAll(':scope > div').forEach((panel,i)=>panel.hidden=i!==index);
+      story.hidden = index < 0;
+      story.dataset.object = index;
     }
-    toggle.onclick = () => showMarkers(markers.hidden);
-    map.querySelectorAll('[data-object]').forEach(button => {
-      button.onclick = () => {
-        showMarkers(true);
-        highlight(Number(button.dataset.object));
-        const bottom = map.querySelector('.ck-story').getBoundingClientRect().bottom;
-        const footer = document.querySelector('.global-footer');
-        const limit = Math.min(innerHeight, footer?.getBoundingClientRect().top ?? innerHeight) - 12;
-        if (bottom > limit) window.scrollBy({
-          top: bottom - limit,
-          behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'
-        });
-      };
-    });
-    highlight(0);
+    toggle.onclick = () => {
+      markers.hidden = !markers.hidden;
+      toggle.setAttribute('aria-pressed',String(!markers.hidden));
+      highlight(-1);
+    };
+    stage.onclick = event => {
+      const button = event.target.closest('button[data-object]');
+      if (button) highlight(button.getAttribute('aria-expanded')==='true' ? -1 : Number(button.dataset.object));
+      else if (!story.contains(event.target)) highlight(-1);
+    };
+    stage.onkeydown = event => {
+      if (event.key === 'Escape' && !story.hidden) {
+        event.stopPropagation();
+        highlight(-1);
+      }
+    };
+    highlight(-1);
   }
 
   function addGardenTimeline(video) {

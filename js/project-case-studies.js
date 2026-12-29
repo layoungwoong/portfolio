@@ -26,29 +26,29 @@
     const items = [
       ['Cop 223','Pineapple cans',510,685,160,800,'For Cop 223, the expiry dates on the cans mark the time he gives himself to wait for a lost love.'],
       ['The blonde','Red sunglasses',1290,327,1760,225,'The red frames catch the neon light, but the dark lenses keep the woman’s expression a mystery.'],
-      ['Cop 663','Model airplane',1170,665,1760,800,'A plane that can no longer take off sits on the gravel, a reminder of the flight attendant who left Cop 663.'],
-      ['Faye','Rubber gloves',570,335,160,225,'Faye quietly rearranges the apartment while Cop 663 is away. The gloves hanging over the tank are a trace of her visits.']
+      ['Cop 663','Model airplane',1170,665,1760,800,'The grounded plane recalls the flight attendant who left Cop 663.'],
+      ['Faye','Rubber gloves',570,335,160,225,'The gloves are a trace of Faye’s secret visits to clean Cop 663’s apartment.']
     ];
-    const number = i => String(i+1).padStart(2,'0');
+
     return `<div class="ck-map">
       <div class="ck-toolbar"><span>DAYLIGHT</span><button type="button" class="ck-toggle" aria-pressed="true"><span class="ck-label">Show markers</span></button></div>
       <div class="ck-stage">
         <img src="images/case-studies/chungking/daylight.jpg" width="1920" height="1080" loading="lazy" alt="Chungking Express · Daylight">
         <div class="ck-markers">
           <svg viewBox="0 0 1920 1080" aria-hidden="true">
-            ${items.map(([,,x,y,u,v])=>`<g><path d="M${u} ${v} H${u<960?320:1600} L${x} ${y}"/><circle cx="${x}" cy="${y}" r="13"/></g>`).join('')}
+            ${items.map(([,,x,y,u,v])=>`<g><path class="ck-lead" d="M${u} ${v<500?125:950} V${v}"/><path d="M${u} ${v} H${u<960?320:1600} L${x} ${y}"/><circle cx="${x}" cy="${y}" r="13"/></g>`).join('')}
           </svg>
-          ${items.map(([,,,,x,y],i)=>`<button type="button" data-object="${i}" style="left:${x/19.2}%;top:${y/10.8}%" aria-labelledby="ck-name-${i}">${number(i)}</button>`).join('')}
+          ${items.map(([name,,,,x,y],i)=>`<button type="button" data-object="${i}" style="${x<960?'left':'right'}:2%;top:${y/10.8}%" aria-controls="ck-panel-${i}"><span class="ck-label">${name}</span></button>`).join('')}
         </div>
-      </div>
       <div aria-live="polite" aria-atomic="true" class="ck-story">
-        ${items.map(([name,object,,,,,story],i)=>`<div hidden>
+        ${items.map(([name,object,,,,,story],i)=>`<div id="ck-panel-${i}" hidden>
           <span class="ck-portrait" aria-hidden="true" style="--cast-index:${i}"></span>
           <div>
-            <b id="ck-name-${i}">${number(i)} · <span class="ck-label">${name}</span> / <span class="ck-label">${object}</span></b>
+            <b> <span class="ck-label">${name}</span> / <span class="ck-label">${object}</span></b>
             <p class="cs-note">${story}</p>
           </div>
         </div>`).join('')}
+      </div>
       </div>
     </div>`;
   }
@@ -64,17 +64,19 @@
         ${aquarium()}
       </section>
       <section>
-        ${heading('03 / COMPOSITION','From layout sketch to final render')}
+        ${heading('03 / COMPOSITION','Visual references and layout')}
         <div class="ck-comparison">
           <figure>
-            <a href="images/case-studies/chungking/layout.png" target="_blank" rel="noopener" aria-labelledby="ck-plan">
-              <img src="images/case-studies/chungking/layout.png" alt="" loading="lazy">
+            <a href="images/case-studies/chungking/reference.png" target="_blank" rel="noopener" aria-labelledby="ck-reference">
+              <img src="images/case-studies/chungking/reference.png" width="1920" height="1080" alt="" loading="lazy">
             </a>
-            <figcaption id="ck-plan" class="ck-label">Original layout · Open full sketch ↗</figcaption>
+            <figcaption id="ck-reference" class="ck-label">Visual references · Open original ↗</figcaption>
           </figure>
           <figure>
-            <img src="images/case-studies/chungking/daylight.jpg" alt="" loading="lazy">
-            <figcaption class="ck-label">Final render</figcaption>
+            <a href="images/case-studies/chungking/layout.png" target="_blank" rel="noopener" aria-labelledby="ck-plan">
+              <img src="images/case-studies/chungking/layout.png" width="1920" height="1080" alt="" loading="lazy">
+            </a>
+            <figcaption id="ck-plan" class="ck-label">Original layout · Open full sketch ↗</figcaption>
           </figure>
         </div>
         <p class="cs-note">I placed the neon title at the center of the tank, borrowing the red glow of Hong Kong’s street signs. In the final render, the plane rests on the gravel and the sunglasses hang beside a stream of bubbles.</p>

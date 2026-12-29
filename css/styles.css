@@ -2763,17 +2763,11 @@ html[lang=ko] :is(.garden-time,.zoo-switch) [lang=en],html[lang=en] :is(.garden-
   background-position:calc((337 + var(--cast-index) * 330) * 100% / 1664) 52%;
 }
 .case-study .ck-comparison figcaption{padding:9px 0 5px;font-size:12px}
-.ck-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
-.ck-comparison a{display:block;overflow:hidden}
-.case-study .ck-comparison img{aspect-ratio:16/9;object-fit:contain}
-.ck-comparison a img{transform:scale(1.18);transform-origin:50% 75%}
-.ck-comparison a:hover img{opacity:.84}
-@media(max-width:700px){
-  .ck-comparison{grid-template-columns:1fr}
-}
+.ck-comparison a{display:block}
+.case-study .ck-comparison img{display:block;width:100%;height:auto;object-fit:contain;transform:none}
 .ck-comparison figure{position:relative}
 .ck-comparison a::after{content:"";position:absolute;inset:0}
-.ck-stage{position:relative}
+.ck-stage{position:relative;container-type:inline-size}
 .ck-map img{display:block;width:100%;height:auto}
 .ck-stage img{aspect-ratio:16/9}
 .ck-markers,.ck-markers svg{position:absolute;inset:0;width:100%;height:100%}
@@ -2784,24 +2778,45 @@ html[lang=ko] :is(.garden-time,.zoo-switch) [lang=en],html[lang=en] :is(.garden-
 .ck-markers circle{fill:currentColor;stroke:#111;stroke-width:3}
 .ck-map button{background:none;color:white;border:none;padding:0;text-align:left}
 .ck-map button:focus-visible{outline:2px solid white;outline-offset:3px}
-.ck-markers button{position:absolute;transform:translate(-50%,-50%);width:clamp(26px,4vw,40px);aspect-ratio:1;border-radius:50%;border:1px solid white;background:#111c;text-align:center;font-size:clamp(10px,1vw,13px)}
-.ck-markers button::after{content:"";position:absolute;inset:-6px}
-.ck-markers button:is(:hover,[aria-pressed=true]){background:#ffe45e;color:#111;border-color:#ffe45e}
+.ck-markers button{
+  position:absolute;transform:translateY(-50%);padding:6px 12px;border-radius:24px;
+  background:#111d;border:1px solid #ffffffac;font-size:clamp(11px,1.55cqw,14px);
+  line-height:1.2;text-align:center;white-space:nowrap
+}
+.ck-markers button::after{content:"";position:absolute;inset:-6px -3px}
+.ck-markers button:is(:hover,[aria-expanded=true]){background:#ffe45e;color:#111;border-color:#ffe45e}
 .ck-toolbar{display:flex;justify-content:space-between;align-items:center;margin-inline:var(--cs-gutter);font-size:10px;letter-spacing:.13em;color:#bbb}
 .ck-toolbar button{font-size:12px;min-height:42px;display:flex;gap:7px;align-items:center}
 .ck-toggle::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid #aaa}
 .ck-toggle[aria-pressed=true]::before{background:#ffe45e;border-color:#ffe45e}
-.ck-story{padding:18px var(--cs-gutter);border-bottom:1px solid #ffffff26}
-.ck-story>div:not([hidden]){display:grid;grid-template-columns:clamp(88px,11vw,132px) 1fr;gap:22px;align-items:center}
-.ck-story .ck-portrait{width:100%;border-radius:4px}
-@media(max-width:600px){
-  .ck-story>div:not([hidden]){grid-template-columns:clamp(68px,22vw,96px) 1fr;gap:14px;align-items:start}
-  .ck-story .ck-label{display:inline-block}
-  .ck-map .ck-story b{font-size:14px;line-height:1.45}
+.ck-story{
+  position:absolute;width:min(410px,65%);max-height:48%;overflow:auto;padding:14px;
+  background:rgba(10,10,10,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid #ffffff30;border-radius:12px;box-shadow:0 6px 18px #0004;
+}
+.ck-story[data-object="0"],.ck-story[data-object="3"]{left:2%}
+.ck-story[data-object="1"],.ck-story[data-object="2"]{right:2%}
+.ck-story[data-object="0"],.ck-story[data-object="2"]{bottom:calc(26% + 22px)}
+.ck-story[data-object="1"],.ck-story[data-object="3"]{top:calc(21% + 22px)}
+.ck-story>div:not([hidden]){display:grid;grid-template-columns:82px 1fr;gap:14px;align-items:center}
+.ck-story .ck-portrait{width:100%;border-radius:5px}
+.ck-story b{font-size:14px;font-weight:500;color:#ffe45e}
+.ck-story .cs-note{margin:5px 0 0;border:0;padding:0;color:#eee;font-size:13px;line-height:1.5;text-wrap:pretty}
+@container (max-width:720px){
+  .ck-markers button{padding:4px 8px}
+  .ck-stage .ck-story[data-object]{inset:47.5% 2% auto;width:auto;transform:translateY(-50%);max-height:calc(53% - 27px);padding:7px 9px}
+  .ck-story>div:not([hidden]){grid-template-columns:clamp(42px,16cqw,76px) 1fr;gap:10px;line-height:1.2}
+  .ck-story b{font-size:clamp(11px,3cqw,14px)}
+  .ck-story .cs-note{margin-top:3px;font-size:clamp(11px,2.85cqw,13px);line-height:1.35;word-break:normal}
 }
 @media(prefers-reduced-motion:no-preference){
-  .ck-story>div:not([hidden]){animation:ck-detail-in .28s ease-out}
+  .ck-story>div:not([hidden]){animation:ck-detail-in .22s ease-out}
 }
 @keyframes ck-detail-in{from{opacity:.35;filter:blur(4px);transform:translateY(4px)}}
-.ck-story b{font-size:15px;font-weight:500;color:#ffe45e}
-.ck-story .cs-note{margin:7px 0 0;border:0;padding:0;max-width:720px}
+@container (max-width:480px){
+  .ck-markers button{transform:none;top:4%!important}
+  .ck-markers button:is([data-object="0"],[data-object="2"]){top:auto!important;bottom:4%}
+  .ck-stage .ck-story[data-object]{top:50%;max-height:calc(92% - 52px);padding:6px 8px}
+  .ck-story>div:not([hidden]){grid-template-columns:17cqw 1fr;gap:8px}
+}
+.ck-lead{display:none}@container(max-width:480px){.ck-lead{display:block}}
