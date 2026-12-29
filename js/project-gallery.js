@@ -2,12 +2,12 @@
   const projects = [
     {
       category: 'EVENT PREP.', title: 'CLO Summit NY', year: '2025',
-      subtitle: 'Event Production & On-site Content', image: 'images/carousel/clo-summit-ny-01.jpg', video: 'T9yNzYCBn_c',
+      subtitle: 'Event Production & On-site Content', image: 'images/carousel/clo-summit-ny-01.jpg', intro: 'ny', thumbnail: 'https://img.youtube.com/vi/T9yNzYCBn_c/hqdefault.jpg',
       description: 'Contributed to the key visual and hero video production for the 2025 CLO Summit in New York. The visual resources were expanded across multiple event touchpoints, from merchandise to large-scale venue banners, shaping a cohesive on-site brand experience.'
     },
     {
       category: 'EVENT PREP.', title: 'Marvelous Designer User Summit', year: '2024',
-      subtitle: 'Event Production & On-site Content', image: 'images/carousel/marvelous-designer-summit-01.jpg', video: '5fndDGEqdak',
+      subtitle: 'Event Production & On-site Content', image: 'images/carousel/marvelous-designer-summit-01.jpg', intro: 'seoul', thumbnail: 'https://img.youtube.com/vi/5fndDGEqdak/hqdefault.jpg',
       description: "Produced key visuals, hero video assets, and event merchandise for the 2024 Marvelous Designer User Summit in Seoul. Inspired by the energy of summer and Marvelous Designer's signature orange, the visual direction created a bright, seasonal atmosphere."
     },
     {
@@ -17,12 +17,12 @@
     },
     {
       category: 'MEDIA ART', title: '日月五峰圖 · Irworobongdo', year: '2024',
-      subtitle: 'Incheon Airport Terminal 1 Arrivals Hall', image: 'images/carousel/irworobongdo-01.jpg', video: 'gi1V8Y43g20',
+      subtitle: 'Incheon Airport Terminal 1 Arrivals Hall', image: 'images/carousel/irworobongdo-01.jpg', intro: 'incheon',
       description: "A media art installation themed on the royal Irworobongdo motif. The concept was selected among multiple proposals, and the entire process from planning through production was led independently."
     },
     {
       category: 'MEDIA ART', title: 'Garden of Dolmens', year: '2023',
-      subtitle: 'Gochang Dolmen Museum', image: 'images/carousel/garden-of-dolmens-01.jpg', video: 'Q-Lpf6-b-K4',
+      subtitle: 'Gochang Dolmen Museum', image: 'images/carousel/garden-of-dolmens-01.jpg', intro: 'dolmens',
       description: "Created a media art piece for the Gochang Dolmen Museum, designed to blend naturally with the remodeled lobby's indoor garden concept. The video depicts the Garden of Dolmens across day and night."
     },
     {
@@ -37,7 +37,7 @@
     },
     {
       category: '3D VIDEO', title: '重慶森林 · Chungking Express', year: '2022',
-      subtitle: 'Moving Poster — MBC 3D Video Content Course', image: 'images/carousel/chungking-express-01.jpg', video: 'vc42GhhEgDM',
+      subtitle: 'Moving Poster — MBC 3D Video Content Course', image: 'images/carousel/chungking-express-01.jpg', intro: 'chungking',
       description: 'My first 3D work, created as a moving poster inspired by Chungking Express. Symbolic objects representing each character were placed inside an aquarium to express their emotions as submerged, contained, or drifting.'
     },
     {
@@ -103,8 +103,7 @@
     },
     {
       category: 'MEDIA ART', title: 'SEOULCon K-Beauty Boost', year: '2025',
-      subtitle: 'Media Wall · DDP Art Hall 2', image: 'images/nuri/seoulcon-kbeauty-boost-thumbnail.jpg', video: '7kODjJ_ODhE',
-      loopVideo: 'images/nuri/seoulcon-kbeauty-boost-loop.mp4',
+      subtitle: 'Media Wall · DDP Art Hall 2', image: 'images/nuri/seoulcon-kbeauty-boost-thumbnail.jpg', intro: 'seoulcon',
       description: 'Created a panoramic 3D media-wall film for K-Beauty Boost, an official 2025 SEOULCon program held at Dongdaemun Design Plaza. Built around Nurilounge’s creator community, the event connected global beauty creators with leading Korean beauty brands through an invitation-only exhibition and experiential showcase. The two-week production translated the community’s playful identity into a vivid urban world designed specifically for the venue’s ultra-wide screen.',
       meta: {
         period: 'About 2 Weeks',
@@ -325,8 +324,13 @@
       ? Array.from({ length: series[1] }, (_, index) => `images/carousel/${series[0]}-${String(index + 1).padStart(2, '0')}.jpg`)
       : [];
     project.meta = project.meta || projectMeta[project.title] || null;
-    if (project.video) project.thumbnail = `https://img.youtube.com/vi/${project.video}/hqdefault.jpg`;
-    else project.thumbnail = project.image;
+    project.thumbnail ||= project.image;
+    if (project.intro) {
+      const base = 'images/intros/' + project.intro;
+      project.heroVideo = base + '.mp4';
+      project.mobileVideo = base + '-mobile.mp4';
+      project.heroImage = base + '.jpg';
+    }
     if (thumbnailOverrides[project.title]) project.thumbnail = thumbnailOverrides[project.title];
   });
 
@@ -378,7 +382,6 @@
   dialog.remove();
 
   const media = panel.querySelector('#projectDialogMedia');
-  const loopMedia = document.createElement('div');
   const gallery = panel.querySelector('#projectDialogGallery');
   const category = panel.querySelector('#projectDialogCategory');
   const title = panel.querySelector('#projectDialogTitle');
@@ -398,8 +401,6 @@
   const projectLink = document.createElement('a');
   const connectShowcase = document.createElement('div');
   const emblemShowcase = document.createElement('div');
-  loopMedia.className = 'project-loop-video';
-  loopMedia.hidden = true;
   projectLink.className = 'project-dialog-external';
   projectLink.target = '_blank';
   projectLink.rel = 'noopener noreferrer';
@@ -408,23 +409,12 @@
   connectShowcase.hidden = true;
   emblemShowcase.className = 'emblem-showcase';
   emblemShowcase.hidden = true;
-  media.after(loopMedia);
   description.after(projectLink);
   meta.before(connectShowcase);
   meta.before(emblemShowcase);
   const caseStudy = document.createElement('div');
   caseStudy.className = 'case-study';
   panel.appendChild(caseStudy);
-  // Keep a video poster visible until YouTube confirms the player is ready.
-  window.addEventListener('message', event => {
-    const player = media.querySelector('iframe');
-    if (!player || event.source !== player.contentWindow || !/^https:\/\/(www\.)?youtube(-nocookie)?\.com$/.test(event.origin)) return;
-    let data;
-    try { data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; } catch { return; }
-    if (data?.event === 'onReady' || data?.event === 'infoDelivery' && data.info?.playerState !== undefined) {
-      media.classList.add('player-ready');
-    }
-  });
   let activeCard = null;
   let closeTimer = null;
   let galleryFrame = null;
@@ -460,42 +450,27 @@
       media.after(panel.querySelector('.project-dialog-copy'));
       caseStudy.after(gallery);
     } else {
-      loopMedia.after(gallery);
+      media.after(gallery);
       gallery.after(panel.querySelector('.project-dialog-copy'));
     }
     panel.classList.toggle('has-case-study', Boolean(study));
     panel.classList.toggle('is-connect-project', Boolean(project.features));
     panel.classList.toggle('is-emblem-project', Boolean(project.emblems));
-    media.classList.remove('player-ready', 'has-video-poster');
+    media.style.aspectRatio = {dolmens:'80 / 17', seoulcon:'10 / 3'}[project.slug] || '16 / 9';
     if (project.heroVideo) {
-      media.innerHTML = `<video controls autoplay muted loop playsinline preload="metadata" poster="${project.heroImage}" aria-label="${project.title} opening film"><source src="${project.heroVideo}" type="video/mp4"></video>`;
+      const mobile = project.mobileVideo
+        ? `<source media="(max-width: 768px)" src="${project.mobileVideo}" type="video/mp4">` : '';
+      media.innerHTML = `<video controls autoplay muted loop playsinline preload="metadata" poster="${project.heroImage}" aria-label="${project.heading} opening film">${mobile}<source src="${project.heroVideo}" type="video/mp4"></video>`;
       media.hidden = false;
       media.querySelector('video').play().catch(() => {});
-    } else if (project.video || project.playlist) {
-      const source = project.playlist
-        ? `https://www.youtube.com/embed/videoseries?list=${project.playlist}&autoplay=1&mute=1&playsinline=1&rel=0`
-        : `https://www.youtube.com/embed/${project.video}?autoplay=1&mute=1&playsinline=1&rel=0`;
-      media.replaceChildren();
+    } else if (project.playlist) {
       const player = document.createElement('iframe');
       player.title = project.title;
       player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       player.allowFullscreen = true;
       player.referrerPolicy = 'strict-origin-when-cross-origin';
-      media.appendChild(player);
-      const directSummitPlayer = project.title === 'CLO Summit NY' || project.title === 'Marvelous Designer User Summit';
-      player.src = directSummitPlayer ? source : `${source}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-      if (project.video && !directSummitPlayer) {
-        media.classList.add('has-video-poster');
-        const poster = document.createElement('div');
-        poster.className = 'project-video-poster';
-        poster.innerHTML = `<img src="https://img.youtube.com/vi/${project.video}/hqdefault.jpg" alt="${project.title} video preview"><button type="button" aria-label="Play ${project.title} video">▶<span>PLAY FILM</span></button><a href="https://www.youtube.com/watch?v=${project.video}" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a>`;
-        poster.querySelector('button').addEventListener('click', () => {
-          poster.querySelector('button span').textContent = 'RETRY PLAY';
-          player.src = `${source}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-        });
-        media.appendChild(poster);
-        player.addEventListener('load', () => player.contentWindow?.postMessage(JSON.stringify({event:'listening',id:'portfolio-hero'}), 'https://www.youtube.com'));
-      }
+      player.src = `https://www.youtube.com/embed/videoseries?list=${project.playlist}&autoplay=1&mute=1&playsinline=1&rel=0`;
+      media.replaceChildren(player);
       media.hidden = false;
     } else if (project.heroImage) {
       media.innerHTML = `<img src="${project.heroImage}" alt="${project.title}">`;
@@ -504,11 +479,6 @@
       media.replaceChildren();
       media.hidden = true;
     }
-    loopMedia.innerHTML = project.loopVideo
-      ? `<video autoplay muted loop playsinline preload="metadata" aria-label="${project.title} panoramic media wall loop"><source src="${project.loopVideo}" type="video/mp4"></video>`
-      : '';
-    loopMedia.hidden = !project.loopVideo;
-    if (project.loopVideo) loopMedia.querySelector('video')?.play().catch(() => {});
     const gallerySet = project.gallery.map((image, index) =>
       `<a href="${image}" target="_blank" rel="noreferrer"><img src="${image}" alt="${project.title} project image ${index + 1}" loading="lazy"></a>`
     ).join('');
@@ -656,7 +626,6 @@
 
   function destroyConnectCarousels() {
     media.querySelector('video')?.pause();
-    loopMedia.querySelector('video')?.pause();
     connectShowcase.querySelectorAll('video').forEach(video => video.pause());
     emblemVideoObserver?.disconnect();
     emblemVideoObserver = null;
@@ -798,8 +767,6 @@
       destroyConnectCarousels();
       media.replaceChildren();
       caseStudy.replaceChildren();
-      loopMedia.replaceChildren();
-      loopMedia.hidden = true;
       inlineDetail.remove();
       inlineDetail.classList.remove('is-closing');
       activeCard = null;
