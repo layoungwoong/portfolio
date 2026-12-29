@@ -2684,23 +2684,8 @@ html[lang=ko] .resume-links a[lang=en],html[lang=en] .resume-links a[lang=ko]{di
   .job-project>summary .career-label{font-size:13px;color:#ccc}
 }
 
-.project-dialog-media.is-zoo{aspect-ratio:auto!important;background:#111}
+.project-dialog-media.is-zoo{position:relative;aspect-ratio:auto!important;background:#111}
 .zoo-stage{aspect-ratio:16/9;overflow:hidden;touch-action:pan-y pinch-zoom}
-.zoo-caption{display:flex;align-items:center;gap:16px;padding:18px 0 12px}
-.zoo-caption span{color:#ff4949;font-size:11px;letter-spacing:.09em}
-.zoo-caption strong{font-size:18px;font-weight:500}
-.zoo-caption,.zoo-strip{margin-inline:clamp(14px,2vw,24px)}
-.zoo-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding-bottom:20px}
-.zoo-strip button{position:relative;min-width:0;background:none;border:0;text-align:left;color:#bbb;padding:0 0 10px}
-.zoo-strip button img{height:auto;aspect-ratio:16/9;opacity:.62;transition:opacity .2s}
-.zoo-strip button span{display:block;margin-top:6px;font-size:clamp(10px,1vw,13px)}
-.zoo-strip button:is(:hover,[aria-pressed=true]) img{opacity:1}
-.zoo-strip button[aria-pressed=true]{color:#ff4949}
-.zoo-strip button[aria-pressed=true] img{outline:2px solid var(--accent);outline-offset:-2px}
-.zoo-strip button[aria-pressed=true]::before,.zoo-strip button[aria-pressed=true]::after{content:'';position:absolute;inset:auto 0 0;height:2px;background:#ffffff33}
-.zoo-strip button[aria-pressed=true]::after{background:#ff3026;transform-origin:left;transform:scaleX(var(--played))}
-.zoo-strip button:focus-visible{outline:2px solid white;outline-offset:2px}
-@media(max-width:700px){.zoo-strip{grid-template-columns:repeat(3,1fr);gap:12px 8px}}
 .project-inline-detail .project-dialog-title{line-height:1.14;text-wrap:balance}
 .zoo-stage{background-size:cover;background-position:center}
 .zoo-stage video{transition:opacity .32s}
@@ -2711,28 +2696,52 @@ html[lang=ko] .resume-links a[lang=en],html[lang=en] .resume-links a[lang=ko]{di
 .cs-student-grid a[href$="/p21-4.jpg"] img{transform:scale(1.1);transform-origin:right center}
 .project-dialog-media.is-garden{position:relative;aspect-ratio:auto!important}
 .project-dialog-media.is-garden video{height:auto;aspect-ratio:80/17}
-.garden-time{
+:is(.garden-time,.zoo-switch){
   position:absolute;top:clamp(12px,1.4vw,20px);left:50%;transform:translateX(-50%);z-index:2;
   display:flex;gap:2px;padding:4px;border-radius:40px;border:1px solid #ffffff47;
   background:rgba(16,19,22,.42);box-shadow:0 3px 14px #0002,inset 0 1px #ffffff18;
   -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
 }
-.garden-time button{
+:is(.garden-time,.zoo-switch) button{
   display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;height:32px;
   border:0;background:transparent;border-radius:32px;color:white;font-size:12px;white-space:nowrap;
   transition:background .2s;
 }
-.garden-time svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.garden-time button:hover{background:#ffffff24}
-.garden-time button[aria-pressed=true]{background:rgba(214,10,10,.84);box-shadow:inset 0 0 0 1px #ffffff25}
-.garden-time button:focus-visible{outline:2px solid white;outline-offset:1px}
-html[lang=ko] .garden-time [lang=en],html[lang=en] .garden-time [lang=ko]{display:none}
+:is(.garden-time,.zoo-switch) svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+:is(.garden-time,.zoo-switch) button:hover{background:#ffffff24}
+:is(.garden-time,.zoo-switch) button[aria-pressed=true]{background:rgba(214,10,10,.84);box-shadow:inset 0 0 0 1px #ffffff25}
+:is(.garden-time,.zoo-switch) button:focus-visible{outline:2px solid white;outline-offset:1px}
+html[lang=ko] :is(.garden-time,.zoo-switch) [lang=en],html[lang=en] :is(.garden-time,.zoo-switch) [lang=ko]{display:none}
 @media(max-width:768px),(pointer:coarse){
-  .garden-time{top:clamp(7px,2.2vw,14px);padding:3px}
-  .garden-time button{height:clamp(24px,6.5vw,30px);width:36px;padding:0}
-  .garden-time svg{width:15px;height:15px}
-  .garden-time button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :is(.garden-time,.zoo-switch){top:clamp(7px,2.2vw,14px);padding:3px}
+  :is(.garden-time,.zoo-switch) button{height:clamp(24px,6.5vw,30px);width:36px;padding:0}
+  :is(.garden-time,.zoo-switch) svg{width:15px;height:15px}
+  :is(.garden-time,.zoo-switch) button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media(max-width:700px){
   .cs-student-grid a[href$="/p21-4.jpg"] img{object-position:80% center!important;transform:none}
+}
+
+/* Irworobongdo — isolate the panoramic artwork within the letterboxed stills. */
+.painting-sequence{margin:0 var(--cs-gutter)}
+.painting-sequence figure{display:grid;grid-template-columns:1.65fr 1fr;gap:24px;align-items:center;padding:16px 0;border-top:1px solid #ffffff24}
+.painting-sequence figure>div{aspect-ratio:5.4;overflow:hidden}
+.case-study .painting-sequence figure img{height:100%;object-fit:cover}
+.case-study .painting-sequence figcaption{padding:0}
+.painting-sequence b{color:var(--cs-accent);letter-spacing:.1em;font-weight:500}
+.painting-sequence .cs-note{margin:6px 0 0;padding:0;border:0}
+@media(max-width:760px){
+  .painting-sequence figure{grid-template-columns:1fr;gap:12px}
+  .painting-sequence figure>div{margin-inline:calc(-1 * var(--cs-gutter))}
+}
+
+.zoo-switch button{padding-inline:11px}
+@media(max-width:768px),(pointer:coarse){
+  .zoo-switch button{padding:0;width:clamp(32px,9vw,40px);height:30px}
+}
+@media(max-width:768px),(pointer:coarse){
+  .garden-time{padding:2px;gap:1px}
+  .garden-time button{position:relative;width:25px;height:17px}
+  .garden-time svg{width:12px;height:12px}
+  .garden-time button::before{content:"";position:absolute;inset:-6px 0}
 }

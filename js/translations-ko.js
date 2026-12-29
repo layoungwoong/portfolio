@@ -1,6 +1,13 @@
 /* Korean editorial copy. Keys match English text, case-insensitively.
  * Keep brand/product names, student work titles, figures and asset URLs intact. */
 window.portfolioKorean = {
+  "From a royal folding screen to the arrivals hall": "왕의 어좌 뒤에서 공항 입국장으로",
+  "In Joseon palaces, a folding screen depicting the sun, the moon and five peaks stood behind the royal throne. Its landscape symbolized royal authority and the hope that the dynasty would endure.": "조선 시대 궁궐 정전의 어좌 뒤에는 해와 달, 다섯 봉우리와 소나무를 그린 병풍이 놓였습니다. 일월오봉도는 왕의 권위와 왕조가 오래 이어지기를 바라는 마음을 담은 궁중회화입니다.",
+  "For travelers arriving in Korea, I reimagined that wish for continuity as a welcome and a hope for Korea’s lasting prosperity.": "인천공항에서는 왕조의 영속을 기원하던 그림의 의미를 오늘날 한국의 번영을 바라는 마음으로 풀어냈습니다. 한국에 도착한 여행객들이 전통 회화를 처음 만나는 순간이 환영의 인사처럼 느껴지길 바랐습니다.",
+  "How the landscape comes together": "해와 달에서 시작해 하나의 풍경이 되기까지",
+  "I began with the sun and moon, letting their paths draw the eye across the wide screen.": "해와 달의 궤적을 따라 시선이 화면 한쪽에서 반대편으로 이동하도록 연출했습니다.",
+  "I reduced the pines to simple lines and shapes, repeating the curves of their branches to build a forest.": "병풍 속 소나무를 간결한 선과 면으로 도식화하고, 가지의 곡선을 반복해 숲을 구성했습니다.",
+  "I layered the five peaks in 3D. As the trees part, the familiar composition of the folding screen comes into view.": "다섯 봉우리를 앞뒤로 겹쳐 입체감을 더했습니다. 소나무 사이로 산이 드러나면서 병풍 속 구도가 완성됩니다.",
   "Digital Design & Motion Production": "디지털 디자인 및 모션 제작",
   "3D Media Art & Visual Design": "공공 공간 미디어아트 및 시각 디자인",
   "Video Editing & Channel Management": "영상 편집 및 채널 운영",

@@ -23,6 +23,29 @@
   const reportPhoto = (file,caption) => `<figure><a aria-labelledby="caption-${file}" href="images/case-studies/ambassador/${file}.jpg" target="_blank" rel="noopener noreferrer"><img src="images/case-studies/ambassador/${file}.jpg" alt="${caption}" loading="lazy"></a><figcaption id="caption-${file}">${caption}</figcaption></figure>`;
   const bars = (rows, max) => `<div class="cs-bars">${rows.map(([label,value])=>`<div><span>${label}</span><div class="cs-bar-track"><i style="width:${value/max*100}%"></i></div><b>${value}</b></div>`).join('')}</div>`;
   window.portfolioCaseStudies = {
+    '日月五峰圖 · Irworobongdo': `
+      <section>
+        ${heading('01 / CONCEPT','From a royal folding screen to the arrivals hall')}
+        <p class="cs-note">In Joseon palaces, a folding screen depicting the sun, the moon and five peaks stood behind the royal throne. Its landscape symbolized royal authority and the hope that the dynasty would endure.</p>
+        <p class="cs-note">For travelers arriving in Korea, I reimagined that wish for continuity as a welcome and a hope for Korea’s lasting prosperity.</p>
+      </section>
+      <section>
+        ${heading('02 / MOTION & 3D','How the landscape comes together')}
+        <div class="painting-sequence">
+          <figure>
+            <div><img loading="lazy" src="images/carousel/irworobongdo-01.jpg" alt=""></div>
+            <figcaption><b>01 / SUN & MOON</b><p class="cs-note">I began with the sun and moon, letting their paths draw the eye across the wide screen.</p></figcaption>
+          </figure>
+          <figure>
+            <div><img loading="lazy" src="images/carousel/irworobongdo-05.jpg" alt=""></div>
+            <figcaption><b>02 / PINE TREES</b><p class="cs-note">I reduced the pines to simple lines and shapes, repeating the curves of their branches to build a forest.</p></figcaption>
+          </figure>
+          <figure>
+            <div><img loading="lazy" src="images/carousel/irworobongdo-06.jpg" alt=""></div>
+            <figcaption><b>03 / FIVE PEAKS</b><p class="cs-note">I layered the five peaks in 3D. As the trees part, the familiar composition of the folding screen comes into view.</p></figcaption>
+          </figure>
+        </div>
+      </section>`,
     'CLO Student Ambassador': `
       ${stats([['100%','VISUAL DESIGN'],['Sole visual designer / 3 organizers','TEAM'],['Mar 14 – Jul 3, 2026','PROGRAM PERIOD']])}
       <section>${heading('01 / CONCEPT','A student’s imagination, beyond the physical world.')}
