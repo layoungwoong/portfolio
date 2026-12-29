@@ -23,7 +23,7 @@
     {
       category: 'MEDIA ART', title: 'Garden of Dolmens', year: '2023',
       subtitle: 'Gochang Dolmen Museum', image: 'images/carousel/garden-of-dolmens-01.jpg', intro: 'dolmens',
-      description: "Created a media art piece for the Gochang Dolmen Museum, designed to blend naturally with the remodeled lobby's indoor garden concept. The video depicts the Garden of Dolmens across day and night."
+      description: "I created Garden of Dolmens for the renovated lobby at Gochang Dolmen Museum. The light in the landscape shifts from dawn through morning into the afternoon, extending the indoor garden into the screen."
     },
     {
       category: 'MEDIA ART', title: 'Sohn Won-yil', year: '2023',
@@ -258,7 +258,7 @@
       "heading": "Garden of Dolmens",
       "discipline": "Media Art",
       "role": "I planned the production schedule and introduced game-engine rendering to meet a three-month deadline.",
-      "outcome": "A ten-minute 3D installation for Gochang Dolmen Museum."
+      "outcome": "A three-minute 3D film for Gochang Dolmen Museum."
     },
     "SEOULCon K-Beauty Boost": {
       "slug": "seoulcon",
@@ -440,6 +440,40 @@
     panel.style.setProperty('--inline-source-scale', `${cardRect.width / gridRect.width}`);
   }
 
+  function addGardenTimeline(video) {
+    const rail = document.createElement('div');
+    rail.className = 'garden-time';
+    const phases = [
+      [0, '새벽', 'Dawn', '<path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/>'],
+      [72, '아침', 'Morning', '<path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 4v3M3 8l2 2M21 8l-2 2"/>'],
+      [126, '오후', 'Afternoon', '<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>']
+    ];
+    const buttons = phases.map(([seconds,ko,en,icon]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>
+        <span lang="ko">${ko}</span><span lang="en">${en}</span>
+        <small>${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}</small>`;
+      button.onclick = () => {
+        video.currentTime = seconds;
+        video.play().catch(()=>{});
+      };
+      rail.append(button);
+      return button;
+    });
+    function sync() {
+      const time = video.currentTime;
+      buttons.forEach((button,i) => {
+        const end = phases[i+1]?.[0] ?? Infinity;
+        button.setAttribute('aria-pressed',String(time >= phases[i][0] && time < end));
+      });
+    }
+    video.addEventListener('timeupdate',sync);
+    video.addEventListener('seeking',sync);
+    sync();
+    video.after(rail);
+  }
+
   function openProject(project, sourceCard) {
     clearTimeout(closeTimer);
     placeAfterRow(sourceCard);
@@ -460,6 +494,7 @@
     panel.classList.toggle('has-case-study', Boolean(study));
     panel.classList.toggle('is-connect-project', Boolean(project.features));
     panel.classList.toggle('is-emblem-project', Boolean(project.emblems));
+    media.classList.toggle('is-garden',project.slug === 'dolmens');
     media.classList.toggle('is-zoo', project.slug === 'zoo');
     media.style.aspectRatio = {dolmens:'80 / 17', seoulcon:'10 / 3'}[project.slug] || '16 / 9';
     if (project.heroVideo) {
@@ -467,7 +502,9 @@
         ? `<source media="(max-width: 768px)" src="${project.mobileVideo}" type="video/mp4">` : '';
       media.innerHTML = `<video controls autoplay muted loop playsinline preload="metadata" poster="${project.heroImage}" aria-label="${project.detailHeading || project.heading} opening film">${mobile}<source src="${project.heroVideo}" type="video/mp4"></video>`;
       media.hidden = false;
-      media.querySelector('video').play().catch(() => {});
+      const film = media.querySelector('video');
+      if (project.slug === 'dolmens') addGardenTimeline(film);
+      film.play().catch(() => {});
     } else if (project.slug === 'zoo') {
       media.hidden = false;
       disposeZoo = mountZooPlayer(media);
