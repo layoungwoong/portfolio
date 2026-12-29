@@ -2763,23 +2763,15 @@ html[lang=ko] :is(.garden-time,.zoo-switch) [lang=en],html[lang=en] :is(.garden-
   background-position:calc((337 + var(--cast-index) * 330) * 100% / 1664) 52%;
 }
 .case-study .ck-comparison figcaption{padding:9px 0 5px;font-size:12px}
-.ck-comparison a{display:block}
 .case-study .ck-comparison img{display:block;width:100%;height:auto;object-fit:contain;transform:none}
-.ck-comparison figure{position:relative}
-.ck-comparison a::after{content:"";position:absolute;inset:0}
 .ck-stage{position:relative;container-type:inline-size}
 .ck-map img{display:block;width:100%;height:auto}
 .ck-stage img{aspect-ratio:16/9}
-.ck-markers,.ck-markers svg{position:absolute;inset:0;width:100%;height:100%}
-.ck-markers svg{pointer-events:none;filter:drop-shadow(0 1px 2px #000)}
-.ck-markers g{color:white}
-.ck-markers g.active{color:#ffe45e}
-.ck-markers path{fill:none;stroke:currentColor;stroke-width:1.25;vector-effect:non-scaling-stroke}
-.ck-markers circle{fill:currentColor;stroke:#111;stroke-width:3}
+.ck-markers{position:absolute;inset:0}
 .ck-map button{background:none;color:white;border:none;padding:0;text-align:left}
 .ck-map button:focus-visible{outline:2px solid white;outline-offset:3px}
 .ck-markers button{
-  position:absolute;transform:translateY(-50%);padding:6px 12px;border-radius:24px;
+  position:absolute;transform:translate(-50%,-50%);padding:6px 12px;border-radius:24px;
   background:#111d;border:1px solid #ffffffac;font-size:clamp(11px,1.55cqw,14px);
   line-height:1.2;text-align:center;white-space:nowrap
 }
@@ -2796,14 +2788,16 @@ html[lang=ko] :is(.garden-time,.zoo-switch) [lang=en],html[lang=en] :is(.garden-
 }
 .ck-story[data-object="0"],.ck-story[data-object="3"]{left:2%}
 .ck-story[data-object="1"],.ck-story[data-object="2"]{right:2%}
-.ck-story[data-object="0"],.ck-story[data-object="2"]{bottom:calc(26% + 22px)}
-.ck-story[data-object="1"],.ck-story[data-object="3"]{top:calc(21% + 22px)}
+.ck-story[data-object="0"],.ck-story[data-object="2"]{bottom:calc(39% + 22px)}
+.ck-story[data-object="1"],.ck-story[data-object="3"]{top:calc(31% + 22px)}
 .ck-story>div:not([hidden]){display:grid;grid-template-columns:82px 1fr;gap:14px;align-items:center}
 .ck-story .ck-portrait{width:100%;border-radius:5px}
 .ck-story b{font-size:14px;font-weight:500;color:#ffe45e}
 .ck-story .cs-note{margin:5px 0 0;border:0;padding:0;color:#eee;font-size:13px;line-height:1.5;text-wrap:pretty}
-@container (max-width:720px){
+@container (max-width:900px){
   .ck-markers button{padding:4px 8px}
+  .ck-stage:has(.ck-story:not([hidden])) .ck-markers button{top:17%!important}
+  .ck-stage:has(.ck-story:not([hidden])) .ck-markers button:is([data-object="0"],[data-object="2"]){top:79%!important}
   .ck-stage .ck-story[data-object]{inset:47.5% 2% auto;width:auto;transform:translateY(-50%);max-height:calc(53% - 27px);padding:7px 9px}
   .ck-story>div:not([hidden]){grid-template-columns:clamp(42px,16cqw,76px) 1fr;gap:10px;line-height:1.2}
   .ck-story b{font-size:clamp(11px,3cqw,14px)}
@@ -2814,9 +2808,8 @@ html[lang=ko] :is(.garden-time,.zoo-switch) [lang=en],html[lang=en] :is(.garden-
 }
 @keyframes ck-detail-in{from{opacity:.35;filter:blur(4px);transform:translateY(4px)}}
 @container (max-width:480px){
-  .ck-markers button{transform:none;top:4%!important}
-  .ck-markers button:is([data-object="0"],[data-object="2"]){top:auto!important;bottom:4%}
+  .ck-stage:has(.ck-story:not([hidden])) .ck-markers button{transform:translateX(-50%);top:4%!important}
+  .ck-stage:has(.ck-story:not([hidden])) .ck-markers button:is([data-object="0"],[data-object="2"]){top:auto!important;bottom:4%}
   .ck-stage .ck-story[data-object]{top:50%;max-height:calc(92% - 52px);padding:6px 8px}
   .ck-story>div:not([hidden]){grid-template-columns:17cqw 1fr;gap:8px}
 }
-.ck-lead{display:none}@container(max-width:480px){.ck-lead{display:block}}

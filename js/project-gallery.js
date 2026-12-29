@@ -448,7 +448,6 @@
     function highlight(index) {
       markers.querySelectorAll('button').forEach((button,i) =>
         button.setAttribute('aria-expanded',String(i === index)));
-      markers.querySelectorAll('svg g').forEach((line,i)=>line.classList.toggle('active',i===index));
       story.querySelectorAll(':scope > div').forEach((panel,i)=>panel.hidden=i!==index);
       story.hidden = index < 0;
       story.dataset.object = index;
