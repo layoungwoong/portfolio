@@ -84,7 +84,6 @@ body :is(.page-desc,.work-summary,.work-outcome,.project-dialog-subtitle,
   .emblem-section-heading p,.project-video-hero-copy > p){text-wrap:balance}
 .career-specialties + .page-desc{max-width:720px}
 @media(min-width:1100px){
-  html[lang=ko] .about-classic-hero-copy .page-desc,
   .tokyo-case .cs-note{white-space:pre-line;text-wrap:balance}
 }
 
@@ -92,4 +91,10 @@ body :is(.page-desc,.work-summary,.work-outcome,.project-dialog-subtitle,
 html[lang] .project-inline-detail :is(h2,h3,h4),
 html[lang] .project-inline-detail :is(h2,h3,h4) * {
   font-family:'Lexend','Pretendard Variable',sans-serif!important;
+}
+.about-classic-hero-copy .page-desc{
+  max-width:720px;
+  white-space:normal;
+  text-wrap:balance;
+  line-height:1.75;
 }
