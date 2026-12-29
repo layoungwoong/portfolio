@@ -458,6 +458,13 @@
       button.onclick = () => {
         showMarkers(true);
         highlight(Number(button.dataset.object));
+        const bottom = map.querySelector('.ck-story').getBoundingClientRect().bottom;
+        const footer = document.querySelector('.global-footer');
+        const limit = Math.min(innerHeight, footer?.getBoundingClientRect().top ?? innerHeight) - 12;
+        if (bottom > limit) window.scrollBy({
+          top: bottom - limit,
+          behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'
+        });
       };
     });
     highlight(0);

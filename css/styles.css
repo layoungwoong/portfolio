@@ -2754,7 +2754,7 @@ html[lang=ko] :is(.garden-time,.zoo-switch) [lang=en],html[lang=en] :is(.garden-
   .painting-sequence figure>div{margin-inline:calc(-1 * var(--cs-gutter))}
 }
 
-.ck-objects,.ck-comparison{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 var(--cs-gutter)}
+.ck-comparison{display:grid;gap:12px;margin:0 var(--cs-gutter)}
 /* Four 256px portrait windows in the original 1920 × 1081 character sheet. */
 .ck-portrait{
   display:block;aspect-ratio:1;
@@ -2762,15 +2762,13 @@ html[lang=ko] :is(.garden-time,.zoo-switch) [lang=en],html[lang=en] :is(.garden-
   background-size:750% auto;
   background-position:calc((337 + var(--cast-index) * 330) * 100% / 1664) 52%;
 }
-.case-study :is(.ck-objects,.ck-comparison) figcaption{padding:9px 0 5px;font-size:12px}
-.ck-objects b{display:block;font-size:15px;color:white;font-weight:500}
+.case-study .ck-comparison figcaption{padding:9px 0 5px;font-size:12px}
 .ck-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ck-comparison a{display:block;overflow:hidden}
 .case-study .ck-comparison img{aspect-ratio:16/9;object-fit:contain}
 .ck-comparison a img{transform:scale(1.18);transform-origin:50% 75%}
 .ck-comparison a:hover img{opacity:.84}
 @media(max-width:700px){
-  .ck-objects{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ck-comparison{grid-template-columns:1fr}
 }
 .ck-comparison figure{position:relative}
@@ -2793,10 +2791,17 @@ html[lang=ko] :is(.garden-time,.zoo-switch) [lang=en],html[lang=en] :is(.garden-
 .ck-toolbar button{font-size:12px;min-height:42px;display:flex;gap:7px;align-items:center}
 .ck-toggle::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid #aaa}
 .ck-toggle[aria-pressed=true]::before{background:#ffe45e;border-color:#ffe45e}
-.ck-story{margin:6px var(--cs-gutter) 20px}
+.ck-story{padding:18px var(--cs-gutter);border-bottom:1px solid #ffffff26}
+.ck-story>div:not([hidden]){display:grid;grid-template-columns:clamp(88px,11vw,132px) 1fr;gap:22px;align-items:center}
+.ck-story .ck-portrait{width:100%;border-radius:4px}
+@media(max-width:600px){
+  .ck-story>div:not([hidden]){grid-template-columns:clamp(68px,22vw,96px) 1fr;gap:14px;align-items:start}
+  .ck-story .ck-label{display:inline-block}
+  .ck-map .ck-story b{font-size:14px;line-height:1.45}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ck-story>div:not([hidden]){animation:ck-detail-in .28s ease-out}
+}
+@keyframes ck-detail-in{from{opacity:.35;filter:blur(4px);transform:translateY(4px)}}
 .ck-story b{font-size:15px;font-weight:500;color:#ffe45e}
 .ck-story .cs-note{margin:7px 0 0;border:0;padding:0;max-width:720px}
-.ck-objects button{min-width:0;font-size:12px;color:#bbb;align-self:start}
-.ck-objects b{margin:9px 0 3px}
-.ck-objects button:is(:hover,[aria-pressed=true]) .ck-portrait{outline:2px solid #ffe45e;outline-offset:-2px}
-.ck-objects button[aria-pressed=true] b{color:#ffe45e}

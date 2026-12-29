@@ -31,6 +31,7 @@
     ];
     const number = i => String(i+1).padStart(2,'0');
     return `<div class="ck-map">
+      <div class="ck-toolbar"><span>DAYLIGHT</span><button type="button" class="ck-toggle" aria-pressed="true"><span class="ck-label">Show markers</span></button></div>
       <div class="ck-stage">
         <img src="images/case-studies/chungking/daylight.jpg" width="1920" height="1080" loading="lazy" alt="Chungking Express · Daylight">
         <div class="ck-markers">
@@ -40,15 +41,14 @@
           ${items.map(([,,,,x,y],i)=>`<button type="button" data-object="${i}" style="left:${x/19.2}%;top:${y/10.8}%" aria-labelledby="ck-name-${i}">${number(i)}</button>`).join('')}
         </div>
       </div>
-      <div class="ck-toolbar"><span>DAYLIGHT</span><button type="button" class="ck-toggle" aria-pressed="true"><span class="ck-label">Show markers</span></button></div>
-      <div aria-live="polite" class="ck-story">
-        ${items.map(([name,object,,,,,story],i)=>`<div hidden><b id="ck-name-${i}">${number(i)} · <span class="ck-label">${name}</span> / <span class="ck-label">${object}</span></b><p class="cs-note">${story}</p></div>`).join('')}
-      </div>
-      <div class="ck-objects">
-        ${items.map(([name,object],i)=>`<button type="button" data-object="${i}">
+      <div aria-live="polite" aria-atomic="true" class="ck-story">
+        ${items.map(([name,object,,,,,story],i)=>`<div hidden>
           <span class="ck-portrait" aria-hidden="true" style="--cast-index:${i}"></span>
-          <b>${number(i)} · <span class="ck-label">${name}</span></b><span class="ck-label">${object}</span>
-        </button>`).join('')}
+          <div>
+            <b id="ck-name-${i}">${number(i)} · <span class="ck-label">${name}</span> / <span class="ck-label">${object}</span></b>
+            <p class="cs-note">${story}</p>
+          </div>
+        </div>`).join('')}
       </div>
     </div>`;
   }
