@@ -440,6 +440,29 @@
     panel.style.setProperty('--inline-source-scale', `${cardRect.width / gridRect.width}`);
   }
 
+  function setupAquarium(map) {
+    const markers = map.querySelector('.ck-markers');
+    const toggle = map.querySelector('.ck-toggle');
+    function showMarkers(show) {
+      markers.hidden = !show;
+      toggle.setAttribute('aria-pressed', String(show));
+    }
+    function highlight(index) {
+      map.querySelectorAll('[data-object]').forEach(button =>
+        button.setAttribute('aria-pressed',String(Number(button.dataset.object) === index)));
+      map.querySelectorAll('svg g').forEach((line,i)=>line.classList.toggle('active',i===index));
+      map.querySelectorAll('.ck-story > div').forEach((story,i)=>story.hidden=i!==index);
+    }
+    toggle.onclick = () => showMarkers(markers.hidden);
+    map.querySelectorAll('[data-object]').forEach(button => {
+      button.onclick = () => {
+        showMarkers(true);
+        highlight(Number(button.dataset.object));
+      };
+    });
+    highlight(0);
+  }
+
   function addGardenTimeline(video) {
     const rail = document.createElement('div');
     rail.className = 'garden-time';
@@ -481,6 +504,7 @@
     caseStudyObserver?.disconnect();
     caseStudyObserver = null;
     caseStudy.innerHTML = study || '';
+    if (project.slug === 'chungking') setupAquarium(caseStudy.querySelector('.ck-map'));
     caseStudy.hidden = !study;
     description.hidden = Boolean(study);
     if (study) {

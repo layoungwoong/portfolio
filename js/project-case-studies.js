@@ -22,7 +22,63 @@
   const studentWork = (items) => `<div class="cs-student-grid">${items.map(([file,title,description]) => `<figure><a href="images/case-studies/ambassador/${file}.jpg" target="_blank" rel="noopener noreferrer"><img src="images/case-studies/ambassador/${file}.jpg" alt="Student team work: ${title}" loading="lazy"${file === 'p21-4' ? ' style="object-position:right center"' : ''}></a><figcaption><strong>${title}</strong><span>${description}</span></figcaption></figure>`).join('')}</div>`;
   const reportPhoto = (file,caption) => `<figure><a aria-labelledby="caption-${file}" href="images/case-studies/ambassador/${file}.jpg" target="_blank" rel="noopener noreferrer"><img src="images/case-studies/ambassador/${file}.jpg" alt="${caption}" loading="lazy"></a><figcaption id="caption-${file}">${caption}</figcaption></figure>`;
   const bars = (rows, max) => `<div class="cs-bars">${rows.map(([label,value])=>`<div><span>${label}</span><div class="cs-bar-track"><i style="width:${value/max*100}%"></i></div><b>${value}</b></div>`).join('')}</div>`;
+  function aquarium() {
+    const items = [
+      ['Cop 223','Pineapple cans','02','left',510,685,160,800,'For Cop 223, the expiry dates on the cans mark the time he gives himself to wait for a lost love.'],
+      ['The blonde','Red sunglasses','04','center',1290,327,1760,225,'The red frames catch the neon light, but the dark lenses keep the woman’s expression a mystery.'],
+      ['Cop 663','Model airplane','05','right',1170,665,1760,800,'A plane that can no longer take off sits on the gravel, a reminder of the flight attendant who left Cop 663.'],
+      ['Faye','Rubber gloves','03','center',570,335,160,225,'Faye quietly rearranges the apartment while Cop 663 is away. The gloves hanging over the tank are a trace of her visits.']
+    ];
+    const number = i => String(i+1).padStart(2,'0');
+    return `<div class="ck-map">
+      <div class="ck-stage">
+        <img src="images/case-studies/chungking/daylight.jpg" width="1920" height="1080" loading="lazy" alt="Chungking Express · Daylight">
+        <div class="ck-markers">
+          <svg viewBox="0 0 1920 1080" aria-hidden="true">
+            ${items.map(([,,,,x,y,u,v])=>`<g><path d="M${u} ${v} H${u<960?320:1600} L${x} ${y}"/><circle cx="${x}" cy="${y}" r="13"/></g>`).join('')}
+          </svg>
+          ${items.map(([,,,,,,x,y],i)=>`<button type="button" data-object="${i}" style="left:${x/19.2}%;top:${y/10.8}%" aria-labelledby="ck-name-${i}">${number(i)}</button>`).join('')}
+        </div>
+      </div>
+      <div class="ck-toolbar"><span>DAYLIGHT</span><button type="button" class="ck-toggle" aria-pressed="true"><span class="ck-label">Show markers</span></button></div>
+      <div aria-live="polite" class="ck-story">
+        ${items.map(([name,object,,,,,,,story],i)=>`<div hidden><b id="ck-name-${i}">${number(i)} · <span class="ck-label">${name}</span> / <span class="ck-label">${object}</span></b><p class="cs-note">${story}</p></div>`).join('')}
+      </div>
+      <div class="ck-objects">
+        ${items.map(([name,object,file,pos],i)=>`<button type="button" data-object="${i}">
+          <img loading="lazy" src="images/carousel/chungking-express-${file}.jpg" alt="" style="object-position:${pos} center">
+          <b>${number(i)} · <span class="ck-label">${name}</span></b><span class="ck-label">${object}</span>
+        </button>`).join('')}
+      </div>
+    </div>`;
+  }
+
   window.portfolioCaseStudies = {
+    '重慶森林 · Chungking Express': `
+      <section>
+        ${heading('01 / CONCEPT','Hong Kong in a fish tank')}
+        <p class="cs-note">In Wong Kar-wai’s Chungking Express (1994), Cop 663’s apartment seems to share his heartbreak. I imagined the fish tank in his room as a miniature Hong Kong, where four people drift in and out of one another’s lives.</p>
+      </section>
+      <section>
+        ${heading('02 / CHARACTERS & OBJECTS','Four characters, four objects')}
+        ${aquarium()}
+      </section>
+      <section>
+        ${heading('03 / COMPOSITION','From layout sketch to final render')}
+        <div class="ck-comparison">
+          <figure>
+            <a href="images/case-studies/chungking/layout.png" target="_blank" rel="noopener" aria-labelledby="ck-plan">
+              <img src="images/case-studies/chungking/layout.png" alt="" loading="lazy">
+            </a>
+            <figcaption id="ck-plan" class="ck-label">Original layout · Open full sketch ↗</figcaption>
+          </figure>
+          <figure>
+            <img src="images/case-studies/chungking/daylight.jpg" alt="" loading="lazy">
+            <figcaption class="ck-label">Final render</figcaption>
+          </figure>
+        </div>
+        <p class="cs-note">I placed the neon title at the center of the tank, borrowing the red glow of Hong Kong’s street signs. In the final render, the plane rests on the gravel and the sunglasses hang beside a stream of bubbles.</p>
+      </section>`,
     '日月五峰圖 · Irworobongdo': `
       <section>
         ${heading('01 / CONCEPT','From a royal folding screen to the arrivals hall')}
