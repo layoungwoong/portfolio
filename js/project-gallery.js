@@ -452,8 +452,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>
-        <span lang="ko">${ko}</span><span lang="en">${en}</span>
-        <small>${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}</small>`;
+        <span lang="ko">${ko}</span><span lang="en">${en}</span>`;
       button.onclick = () => {
         video.currentTime = seconds;
         video.play().catch(()=>{});
