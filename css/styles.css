@@ -2755,7 +2755,13 @@ html[lang=ko] :is(.garden-time,.zoo-switch) [lang=en],html[lang=en] :is(.garden-
 }
 
 .ck-objects,.ck-comparison{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 var(--cs-gutter)}
-.case-study .ck-objects img{aspect-ratio:1;object-fit:cover}
+/* Four 256px portrait windows in the original 1920 × 1081 character sheet. */
+.ck-portrait{
+  display:block;aspect-ratio:1;
+  background:url("../images/case-studies/chungking/cast.png") no-repeat;
+  background-size:750% auto;
+  background-position:calc((337 + var(--cast-index) * 330) * 100% / 1664) 52%;
+}
 .case-study :is(.ck-objects,.ck-comparison) figcaption{padding:9px 0 5px;font-size:12px}
 .ck-objects b{display:block;font-size:15px;color:white;font-weight:500}
 .ck-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2792,5 +2798,5 @@ html[lang=ko] :is(.garden-time,.zoo-switch) [lang=en],html[lang=en] :is(.garden-
 .ck-story .cs-note{margin:7px 0 0;border:0;padding:0;max-width:720px}
 .ck-objects button{min-width:0;font-size:12px;color:#bbb;align-self:start}
 .ck-objects b{margin:9px 0 3px}
-.ck-objects button:is(:hover,[aria-pressed=true]) img{outline:2px solid #ffe45e;outline-offset:-2px}
+.ck-objects button:is(:hover,[aria-pressed=true]) .ck-portrait{outline:2px solid #ffe45e;outline-offset:-2px}
 .ck-objects button[aria-pressed=true] b{color:#ffe45e}

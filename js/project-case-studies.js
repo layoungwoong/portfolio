@@ -24,10 +24,10 @@
   const bars = (rows, max) => `<div class="cs-bars">${rows.map(([label,value])=>`<div><span>${label}</span><div class="cs-bar-track"><i style="width:${value/max*100}%"></i></div><b>${value}</b></div>`).join('')}</div>`;
   function aquarium() {
     const items = [
-      ['Cop 223','Pineapple cans','02','left',510,685,160,800,'For Cop 223, the expiry dates on the cans mark the time he gives himself to wait for a lost love.'],
-      ['The blonde','Red sunglasses','04','center',1290,327,1760,225,'The red frames catch the neon light, but the dark lenses keep the woman’s expression a mystery.'],
-      ['Cop 663','Model airplane','05','right',1170,665,1760,800,'A plane that can no longer take off sits on the gravel, a reminder of the flight attendant who left Cop 663.'],
-      ['Faye','Rubber gloves','03','center',570,335,160,225,'Faye quietly rearranges the apartment while Cop 663 is away. The gloves hanging over the tank are a trace of her visits.']
+      ['Cop 223','Pineapple cans',510,685,160,800,'For Cop 223, the expiry dates on the cans mark the time he gives himself to wait for a lost love.'],
+      ['The blonde','Red sunglasses',1290,327,1760,225,'The red frames catch the neon light, but the dark lenses keep the woman’s expression a mystery.'],
+      ['Cop 663','Model airplane',1170,665,1760,800,'A plane that can no longer take off sits on the gravel, a reminder of the flight attendant who left Cop 663.'],
+      ['Faye','Rubber gloves',570,335,160,225,'Faye quietly rearranges the apartment while Cop 663 is away. The gloves hanging over the tank are a trace of her visits.']
     ];
     const number = i => String(i+1).padStart(2,'0');
     return `<div class="ck-map">
@@ -35,18 +35,18 @@
         <img src="images/case-studies/chungking/daylight.jpg" width="1920" height="1080" loading="lazy" alt="Chungking Express · Daylight">
         <div class="ck-markers">
           <svg viewBox="0 0 1920 1080" aria-hidden="true">
-            ${items.map(([,,,,x,y,u,v])=>`<g><path d="M${u} ${v} H${u<960?320:1600} L${x} ${y}"/><circle cx="${x}" cy="${y}" r="13"/></g>`).join('')}
+            ${items.map(([,,x,y,u,v])=>`<g><path d="M${u} ${v} H${u<960?320:1600} L${x} ${y}"/><circle cx="${x}" cy="${y}" r="13"/></g>`).join('')}
           </svg>
-          ${items.map(([,,,,,,x,y],i)=>`<button type="button" data-object="${i}" style="left:${x/19.2}%;top:${y/10.8}%" aria-labelledby="ck-name-${i}">${number(i)}</button>`).join('')}
+          ${items.map(([,,,,x,y],i)=>`<button type="button" data-object="${i}" style="left:${x/19.2}%;top:${y/10.8}%" aria-labelledby="ck-name-${i}">${number(i)}</button>`).join('')}
         </div>
       </div>
       <div class="ck-toolbar"><span>DAYLIGHT</span><button type="button" class="ck-toggle" aria-pressed="true"><span class="ck-label">Show markers</span></button></div>
       <div aria-live="polite" class="ck-story">
-        ${items.map(([name,object,,,,,,,story],i)=>`<div hidden><b id="ck-name-${i}">${number(i)} · <span class="ck-label">${name}</span> / <span class="ck-label">${object}</span></b><p class="cs-note">${story}</p></div>`).join('')}
+        ${items.map(([name,object,,,,,story],i)=>`<div hidden><b id="ck-name-${i}">${number(i)} · <span class="ck-label">${name}</span> / <span class="ck-label">${object}</span></b><p class="cs-note">${story}</p></div>`).join('')}
       </div>
       <div class="ck-objects">
-        ${items.map(([name,object,file,pos],i)=>`<button type="button" data-object="${i}">
-          <img loading="lazy" src="images/carousel/chungking-express-${file}.jpg" alt="" style="object-position:${pos} center">
+        ${items.map(([name,object],i)=>`<button type="button" data-object="${i}">
+          <span class="ck-portrait" aria-hidden="true" style="--cast-index:${i}"></span>
           <b>${number(i)} · <span class="ck-label">${name}</span></b><span class="ck-label">${object}</span>
         </button>`).join('')}
       </div>
