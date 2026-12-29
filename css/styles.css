@@ -2683,3 +2683,26 @@ html[lang=ko] .resume-links a[lang=en],html[lang=en] .resume-links a[lang=ko]{di
   .job-project .freelance-client-logo{width:100%}
   .job-project>summary .career-label{font-size:13px;color:#ccc}
 }
+
+.project-dialog-media.is-zoo{aspect-ratio:auto!important;background:#111}
+.zoo-stage{aspect-ratio:16/9;overflow:hidden;touch-action:pan-y pinch-zoom}
+.zoo-caption{display:flex;align-items:center;gap:16px;padding:18px 0 12px}
+.zoo-caption span{color:#ff4949;font-size:11px;letter-spacing:.09em}
+.zoo-caption strong{font-size:18px;font-weight:500}
+.zoo-caption,.zoo-strip{margin-inline:clamp(14px,2vw,24px)}
+.zoo-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding-bottom:20px}
+.zoo-strip button{position:relative;min-width:0;background:none;border:0;text-align:left;color:#bbb;padding:0 0 10px}
+.zoo-strip button img{height:auto;aspect-ratio:16/9;opacity:.62;transition:opacity .2s}
+.zoo-strip button span{display:block;margin-top:6px;font-size:clamp(10px,1vw,13px)}
+.zoo-strip button:is(:hover,[aria-pressed=true]) img{opacity:1}
+.zoo-strip button[aria-pressed=true]{color:#ff4949}
+.zoo-strip button[aria-pressed=true] img{outline:2px solid var(--accent);outline-offset:-2px}
+.zoo-strip button[aria-pressed=true]::before,.zoo-strip button[aria-pressed=true]::after{content:'';position:absolute;inset:auto 0 0;height:2px;background:#ffffff33}
+.zoo-strip button[aria-pressed=true]::after{background:#ff3026;transform-origin:left;transform:scaleX(var(--played))}
+.zoo-strip button:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:700px){.zoo-strip{grid-template-columns:repeat(3,1fr);gap:12px 8px}}
+.project-inline-detail .project-dialog-title{line-height:1.14;text-wrap:balance}
+.zoo-stage{background-size:cover;background-position:center}
+.zoo-stage video{transition:opacity .32s}
+.zoo-stage video.zoo-leader:not(:focus){opacity:0;transition:none}
+@media(prefers-reduced-motion:reduce){.zoo-stage video{transition:none}}

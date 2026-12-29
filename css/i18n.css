@@ -87,3 +87,9 @@ body :is(.page-desc,.work-summary,.work-outcome,.project-dialog-subtitle,
   html[lang=ko] .about-classic-hero-copy .page-desc,
   .tokyo-case .cs-note{white-space:pre-line;text-wrap:balance}
 }
+
+/* Keep Latin titles in Lexend, including individual animated glyphs. */
+html[lang] .project-inline-detail :is(h2,h3,h4),
+html[lang] .project-inline-detail :is(h2,h3,h4) * {
+  font-family:'Lexend','Pretendard Variable',sans-serif!important;
+}

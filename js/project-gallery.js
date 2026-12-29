@@ -32,7 +32,7 @@
     },
     {
       category: '3D VIDEO', title: 'Virtual Zoo Project', year: '2023',
-      subtitle: 'One-Zoo-a-Day 3D Challenge', image: 'images/carousel/virtual-zoo-01.jpg', playlist: 'PLABHIPLhUAnZq16m1RlKHUZojSCyb-s4v',
+      subtitle: 'One-Zoo-a-Day 3D Challenge', image: 'images/carousel/virtual-zoo-01.jpg',
       description: 'A personal 3D challenge designed around the Instagram grid, where three posts formed one zoo cage. Across 18 posts, I created six different virtual zoos, producing one zoo per day.'
     },
     {
@@ -204,6 +204,7 @@
     "Marvelous Designer User Summit Tokyo": {
       "slug": "tokyo",
       "heading": "Tokyo Summit",
+      "detailHeading": "Marvelous Designer User Summit Tokyo",
       "discipline": "Event Identity",
       "role": "I designed the key visual and coordinated production in Japanese, English and Korean.",
       "outcome": "One identity across the opening film, print, merchandise and venue graphics."
@@ -218,6 +219,7 @@
     "CLO Summit NY": {
       "slug": "ny",
       "heading": "New York Summit",
+      "detailHeading": "CLO Summit New York",
       "discipline": "Event Identity",
       "role": "I made the main 3D garment, rendered it for the key visual and produced the hero film independently.",
       "outcome": "The film opened the summit and played between sessions."
@@ -239,6 +241,7 @@
     "Marvelous Designer User Summit": {
       "slug": "seoul",
       "heading": "Seoul Summit",
+      "detailHeading": "Marvelous Designer User Summit Seoul",
       "discipline": "Event Identity",
       "role": "I proposed the creative direction and contributed about 80% of the key visual and merchandise design.",
       "outcome": "Seoul · Two months of production"
@@ -415,6 +418,7 @@
   const caseStudy = document.createElement('div');
   caseStudy.className = 'case-study';
   panel.appendChild(caseStudy);
+  let disposeZoo;
   let activeCard = null;
   let closeTimer = null;
   let galleryFrame = null;
@@ -456,22 +460,17 @@
     panel.classList.toggle('has-case-study', Boolean(study));
     panel.classList.toggle('is-connect-project', Boolean(project.features));
     panel.classList.toggle('is-emblem-project', Boolean(project.emblems));
+    media.classList.toggle('is-zoo', project.slug === 'zoo');
     media.style.aspectRatio = {dolmens:'80 / 17', seoulcon:'10 / 3'}[project.slug] || '16 / 9';
     if (project.heroVideo) {
       const mobile = project.mobileVideo
         ? `<source media="(max-width: 768px)" src="${project.mobileVideo}" type="video/mp4">` : '';
-      media.innerHTML = `<video controls autoplay muted loop playsinline preload="metadata" poster="${project.heroImage}" aria-label="${project.heading} opening film">${mobile}<source src="${project.heroVideo}" type="video/mp4"></video>`;
+      media.innerHTML = `<video controls autoplay muted loop playsinline preload="metadata" poster="${project.heroImage}" aria-label="${project.detailHeading || project.heading} opening film">${mobile}<source src="${project.heroVideo}" type="video/mp4"></video>`;
       media.hidden = false;
       media.querySelector('video').play().catch(() => {});
-    } else if (project.playlist) {
-      const player = document.createElement('iframe');
-      player.title = project.title;
-      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      player.allowFullscreen = true;
-      player.referrerPolicy = 'strict-origin-when-cross-origin';
-      player.src = `https://www.youtube.com/embed/videoseries?list=${project.playlist}&autoplay=1&mute=1&playsinline=1&rel=0`;
-      media.replaceChildren(player);
+    } else if (project.slug === 'zoo') {
       media.hidden = false;
+      disposeZoo = mountZooPlayer(media);
     } else if (project.heroImage) {
       media.innerHTML = `<img src="${project.heroImage}" alt="${project.title}">`;
       media.hidden = false;
@@ -489,12 +488,11 @@
     gallery.hidden = project.gallery.length === 0;
     if (project.gallery.length) initGalleryControls();
     category.textContent = `${project.discipline} · ${project.year}`;
+    title.classList.remove('is-korean-copy');
+    title.removeAttribute('lang');
     title.classList.toggle('painting-title', project.slug === 'incheon');
-    title.textContent=project.heading;
+    title.textContent=project.detailHeading || project.heading;
     if (project.slug === 'incheon') window.portfolioI18n?.apply(title);
-    if(project.discipline==='Event Identity'){
-      category.textContent+=project.slug==='ny'?' · CLO':' · Marvelous Designer';
-    }
     subtitle.textContent = project.subtitle;
     description.textContent = project.description;
     description.hidden=Boolean(study) || ['incheon','sohn','zoo','chungking'].includes(project.slug);
@@ -625,6 +623,8 @@
   }
 
   function destroyConnectCarousels() {
+    disposeZoo?.();
+    disposeZoo = null;
     media.querySelector('video')?.pause();
     connectShowcase.querySelectorAll('video').forEach(video => video.pause());
     emblemVideoObserver?.disconnect();
@@ -750,6 +750,7 @@
     caseStudyObserver?.disconnect();
     caseStudyObserver = null;
     close.hidden = true;
+    media.querySelector("video")?.pause();
     const returnCard = activeCard;
     if(!options.routing){
       const url=new URL(location.href);
